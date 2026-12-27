@@ -1,10 +1,10 @@
 # Neon Outlaw: generate AI-agent gameplay data and push it to GitHub.
-# Usage (from this folder):  .\run-agents.cmd            -> 8 hours, both brains
-#                            .\run-agents.cmd 2          -> 2 hours
-#                            .\run-agents.cmd 8 rules    -> 8 hours, no LLM
+# Usage (from this folder):  .\run-agents.cmd            -> nonstop until you press Ctrl+C, both brains
+#                            .\run-agents.cmd 8          -> 8 hours
+#                            .\run-agents.cmd 0 rules    -> nonstop, no LLM
 # Press Ctrl+C once to stop after the current run (data so far is kept and pushed).
 param(
-  [double]$Hours = 8,
+  [double]$Hours = 0,
   [ValidateSet('mix', 'llm', 'rules')][string]$Brain = 'mix'
 )
 $ErrorActionPreference = 'Stop'
@@ -14,7 +14,8 @@ Set-Location $PSScriptRoot
 Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
 [void][Win32.Power]::SetThreadExecutionState([uint32]'0x80000001') # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 
-Write-Host "== Neon Outlaw agent data run: $Hours hour(s), brain: $Brain" -ForegroundColor Cyan
+$len = if ($Hours -gt 0) { "$Hours hour(s)" } else { 'nonstop (Ctrl+C to stop)' }
+Write-Host "== Neon Outlaw agent data run: $len, brain: $Brain" -ForegroundColor Cyan
 
 # 1. Latest code
 git pull --rebase --autostash -q
@@ -34,7 +35,8 @@ if ($Brain -ne 'rules') {
 }
 
 # 3. Play, save, commit and push (datasets/neon-outlaw-agents + frame zips on GitHub Releases)
-node agent/run.mjs --hours $Hours --brain $Brain --push
+$runFor = if ($Hours -gt 0) { @('--hours', $Hours) } else { @('--forever') }
+node agent/run.mjs @runFor --brain $Brain --push
 
 [void][Win32.Power]::SetThreadExecutionState([uint32]'0x80000000')
 Write-Host '== Done. Data is in datasets/neon-outlaw-agents and on GitHub.' -ForegroundColor Green

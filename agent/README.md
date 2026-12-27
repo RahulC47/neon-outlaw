@@ -7,15 +7,15 @@
 Double-click **`run-agents.cmd`** in the repo folder, or run:
 
 ```powershell
-.\run-agents.cmd 8 mix
+.\run-agents.cmd
 ```
 
-This plays for 8 hours with both brains. It keeps the laptop awake while the window is open, starts Ollama if needed, commits each run, pushes to GitHub every 10 minutes, and uploads frame zips to a GitHub Release. Press **Ctrl+C** once to stop after the current run. Everything recorded up to then is kept and pushed.
+This plays **nonstop** with both brains, cycling through all 8 personas. Every run gets a new seed, a nudged driving style, a random length, start spot and starting cash, and often a goal. Use `.\run-agents.cmd 8` to stop after 8 hours. It keeps the laptop awake while the window is open, starts Ollama if needed, commits each run, pushes to GitHub every 10 minutes, and uploads frame zips to a GitHub Release. Press **Ctrl+C** once to stop after the current run. Everything recorded up to then is kept and pushed.
 
 ## Options
 
 ```
-node agent/run.mjs [--hours 8 | --runs N] [--minutes 4] [--brain mix|llm|rules]
+node agent/run.mjs [--forever | --hours 8 | --runs N] [--no-vary] [--out DIR] [--minutes 4] [--brain mix|llm|rules]
                    [--personas kid_5,kid_8] [--decision 3] [--fps 1] [--no-frames]
                    [--model qwen3:4b-instruct] [--provider ollama|openai] [--base-url URL]
                    [--push] [--push-every 10] [--headed]

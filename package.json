@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "zip": "node scripts/zip-build.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
-    "agents": "node agent/run.mjs --hours 8 --brain mix --push",
+    "agents": "node agent/run.mjs --forever --brain mix --push",
     "agents:test": "node agent/run.mjs --runs 2 --minutes 1"
   },
   "dependencies": {

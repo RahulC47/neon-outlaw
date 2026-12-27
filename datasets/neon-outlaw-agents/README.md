@@ -35,6 +35,7 @@ observation (JSON) ──> brain ──> high-level action ──> autopilot ─
   - `llm`: a local open-weights model (default `qwen3:4b-instruct` via Ollama) is prompted with the persona description and the observation. It replies `{thought, action, target_id}` under a JSON schema, and the reply is stored in full. In the code it is labeled `kind: llm-persona-agent`.
   - `rules`: weighted per-persona habits plus simple reactions to police and jobs (`agent/personas.json` → `rules`). It uses no language model and produces no thoughts. In the code it is labeled `kind: scripted-persona-agent`.
 - **Decision interval:** 3 s of game time. Each decision is run by the autopilot in `src/agent.js`, which presses the same controls a person would: throttle, steer, handbrake, move, sprint, jump, F, horn and radio.
+- **Variation:** every run differs. The persona's driving style is randomly nudged (speed, caution, lane discipline, jitter and reaction delay vary by about 15–30%), and so is the LLM temperature. Sessions last 3–6 minutes. Half the runs start at a random sidewalk spot. Starting cash is $0, $300 or $1000. About 70% of runs also get an explicit **goal**: `earn_cash`, `win_race`, `steal_police_car`, `wanted_escape`, `explore`, `no_crash`, `paint_job` or `try_cars`. This gives goal-conditioned play. The exact values are stored in `meta.json → variation` and `agent.style`, and the goal is a column in `index.csv`.
 - **Personas:** see [`personas.json`](personas.json) for the full prompt text, driving-style parameters and rule weights.
 
 | id | Who |
@@ -61,7 +62,7 @@ datasets/neon-outlaw-agents/
     trace.jsonl.gz   10 Hz state + applied inputs
 ```
 
-Frames are kept out of git so the repo stays small. Each run's frames are a zip on the **[agent-frames-v1 release](https://github.com/RahulC47/neon-outlaw/releases/tag/agent-frames-v1)**, named `<run_id>-frames.zip`. `meta.json → frames_asset` has the direct link. The frames are 640×360 JPEGs at 1 fps, and frame `N` matches the trace rows where `"frame": N`.
+Frames are kept out of git so the repo stays small. Each run's frames are a zip on the **[agent-frames releases](https://github.com/RahulC47/neon-outlaw/releases)** (`agent-frames-v1`, `-v2`, …, up to 950 files each), named `<run_id>-frames.zip`. `meta.json → frames_asset` has the direct link. The frames are 640×360 JPEGs at 1 fps, and frame `N` matches the trace rows where `"frame": N`.
 
 ### `steps.jsonl.gz` (one decision per line)
 | field | meaning |
@@ -82,7 +83,7 @@ Frames are kept out of git so the repo stays small. Each run's frames are a zip 
 `t, x, z, heading, speed, in_car, car_type, stars, cash, health, mode, cam_yaw, frame, step` plus `in` = the inputs actually applied that tick: `throttle, steer, handbrake, move_x, move_z, sprint, action, horn, jump, radio`.
 
 ### `index.csv`
-One row per run: `run_id, persona, brain, model, provider, seed, started_at, game_seconds, decisions, llm_parse_failures, cash_earned, jobs_done, carjacks, crimes, max_stars, arrests, knockouts, crashes, distance_m, pct_time_in_car, frames, frames_asset`.
+One row per run: `run_id, persona, brain, goal, spawn, start_cash, model, provider, seed, started_at, game_seconds, decisions, llm_parse_failures, cash_earned, jobs_done, carjacks, crimes, max_stars, arrests, knockouts, crashes, distance_m, pct_time_in_car, frames, frames_asset`.
 
 ## Possible uses
 - Behaviour cloning or imitation learning from inputs paired with frames and state

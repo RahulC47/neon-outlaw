@@ -11,7 +11,7 @@
 // Usage: node agent/run.mjs [--hours 8] [--runs N] [--minutes 4] [--push]
 //        [--personas kid_5,kid_8] [--model qwen3:4b-instruct]
 //        [--provider ollama|openai] [--base-url http://127.0.0.1:11434]
-//        [--brain llm|rules|mix] [--decision 3] [--fps 1] [--no-frames] [--headed]
+//        [--forever] [--no-vary] [--out DIR] [--brain llm|rules|mix] [--decision 3] [--fps 1] [--no-frames] [--headed]
 //
 // Brains: "llm" asks the language model every decision (slow, has in-character
 // thoughts). "rules" picks actions from each persona's weighted rule table (no
@@ -27,8 +27,10 @@ import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DATASET = join(ROOT, 'datasets', 'neon-outlaw-agents');
-const RELEASE_TAG = 'agent-frames-v1';
+const OUT_ARG = process.argv.indexOf('--out');
+const DATASET = OUT_ARG > 0 ? resolve(process.argv[OUT_ARG + 1]) : join(ROOT, 'datasets', 'neon-outlaw-agents');
+const RELEASE_PREFIX = 'agent-frames-v';
+const RELEASE_MAX_ASSETS = 950; // GitHub allows 1000 files per release
 const GAME_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
 // ---------------- options ----------------
@@ -40,6 +42,8 @@ const opt = (name, def) => {
 };
 const O = {
   hours: +opt('hours', 0),
+  forever: flag('forever'),
+  vary: !flag('no-vary'),
   runs: +opt('runs', 0),
   minutes: +opt('minutes', 4),
   decision: +opt('decision', 3),
@@ -55,7 +59,55 @@ const O = {
   headed: flag('headed'),
   noBuild: flag('no-build'),
 };
-if (!O.hours && !O.runs) O.runs = 1;
+if (!O.hours && !O.runs && !O.forever) O.runs = 1;
+const INDEX_HEADER = 'run_id,persona,brain,goal,spawn,start_cash,model,provider,seed,started_at,game_seconds,decisions,llm_parse_failures,cash_earned,jobs_done,carjacks,crimes,max_stars,arrests,knockouts,crashes,distance_m,pct_time_in_car,frames,frames_asset';
+
+// ---------------- per-run variation ----------------
+// Every run differs: persona style is nudged, sessions vary in length, start spot and
+// money, and some runs get an explicit goal (goal-conditioned play).
+const GOALS = [
+  { id: 'none', text: null },
+  { id: 'none', text: null },
+  { id: 'none', text: null },
+  { id: 'earn_cash', text: 'finish jobs and earn as much cash as you can', boost: { go_to_job: 4, follow_objective: 4 }, focus: 0.5 },
+  { id: 'win_race', text: 'find the Street Race job and win it', boost: { go_to_job: 4, follow_objective: 4 }, focus: 0.5 },
+  { id: 'steal_police_car', text: 'steal a police car and drive it around', boost: { chase_police_car: 3, get_in_nearest_car: 3 } },
+  { id: 'wanted_escape', text: 'get 3 wanted stars, then escape the police', boost: { chase_police_car: 3, drive_fast: 2, flee_police: 3 } },
+  { id: 'explore', text: 'explore the city and see as many places as you can', boost: { drive_around: 3, explore_on_foot: 3, look_around: 1 } },
+  { id: 'no_crash', text: 'drive around for a long time without crashing into anything', boost: { drive_around: 4 }, style: { caution: 0.3, speed: -0.15 } },
+  { id: 'paint_job', text: 'get your car a new paint job at the paint shop', boost: { go_to_paint_shop: 4, get_in_nearest_car: 2 } },
+  { id: 'try_cars', text: 'try out as many different kinds of cars as you can', boost: { get_in_nearest_car: 4, get_out_of_car: 3 } },
+];
+
+function makeVariation(persona, seed) {
+  const r = makeRng(seed ^ 0xabcdef);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const jitter = (v, amt) => v * (1 + (r() * 2 - 1) * amt);
+  if (!O.vary) return { goal: GOALS[0], spawn: 'default', cash: 0, minutes: O.minutes, style: { ...persona.style }, temperature: persona.temperature, rules: persona.rules };
+  const goal = GOALS[Math.floor(r() * GOALS.length)];
+  const st = persona.style;
+  const style = {
+    speed: clamp(jitter(st.speed, 0.15) + (goal.style?.speed || 0), 0.2, 1),
+    caution: clamp(jitter(st.caution, 0.2) + (goal.style?.caution || 0), 0, 1),
+    lane: clamp(jitter(st.lane, 0.2), 0, 1),
+    jitter: Math.max(0, jitter(st.jitter, 0.3)),
+    delay: Math.max(0, Math.round(jitter(st.delay, 0.3))),
+    jumpRate: Math.max(0, jitter(st.jumpRate, 0.3)),
+    hornRate: Math.max(0, jitter(st.hornRate, 0.3)),
+  };
+  const rules = { ...persona.rules, action_weights: { ...persona.rules.action_weights } };
+  for (const [a, w] of Object.entries(goal.boost || {})) rules.action_weights[a] = (rules.action_weights[a] || 0) + w;
+  if (goal.focus) rules.job_focus = clamp(rules.job_focus + goal.focus, 0, 1);
+  return {
+    goal,
+    spawn: r() < 0.5 ? 'random' : 'default',
+    cash: [0, 0, 0, 300, 1000][Math.floor(r() * 5)],
+    minutes: O.minutes === 4 ? [3, 4, 4, 5, 6][Math.floor(r() * 5)] : O.minutes,
+    style,
+    temperature: +clamp(persona.temperature + (r() * 2 - 1) * 0.15, 0.2, 1.3).toFixed(2),
+    rules,
+  };
+}
 
 const ALL_PERSONAS = JSON.parse(readFileSync(join(ROOT, 'agent', 'personas.json'), 'utf8'));
 const PERSONAS = O.personas === 'all' ? ALL_PERSONAS : ALL_PERSONAS.filter((p) => O.personas.split(',').includes(p.id));
@@ -198,9 +250,23 @@ async function llmReachable() {
 function ensureDatasetFiles() {
   mkdirSync(join(DATASET, 'runs'), { recursive: true });
   writeFileSync(join(DATASET, 'personas.json'), JSON.stringify(ALL_PERSONAS, null, 2));
+  // drop runs that were cut off (no meta.json) by a crash or Ctrl+C
+  for (const d of readdirSync(join(DATASET, 'runs'))) {
+    if (!existsSync(join(DATASET, 'runs', d, 'meta.json'))) { rmSync(join(DATASET, 'runs', d), { recursive: true, force: true }); log('removed unfinished run', d); }
+  }
   const idx = join(DATASET, 'index.csv');
+  if (existsSync(idx)) {
+    // upgrade an older index to the current columns
+    const lines = readFileSync(idx, 'utf8').trim().split('\n');
+    const head = lines[0].split(',');
+    if (lines[0] !== INDEX_HEADER) {
+      const cols = INDEX_HEADER.split(',');
+      const rows = lines.slice(1).map((l) => { const v = l.split(','); const m = Object.fromEntries(head.map((h, i) => [h, v[i]])); return cols.map((c) => m[c] ?? (c === 'goal' ? 'none' : c === 'spawn' ? 'default' : c === 'start_cash' ? 0 : '')).join(','); });
+      writeFileSync(idx, [INDEX_HEADER, ...rows].join('\n') + '\n');
+    }
+  }
   if (!existsSync(idx)) {
-    writeFileSync(idx, 'run_id,persona,brain,model,provider,seed,started_at,game_seconds,decisions,llm_parse_failures,cash_earned,jobs_done,carjacks,crimes,max_stars,arrests,knockouts,crashes,distance_m,pct_time_in_car,frames,frames_asset\n');
+    writeFileSync(idx, INDEX_HEADER + '\n');
   }
 }
 
@@ -258,14 +324,27 @@ function ghReady() {
   try { sh('gh', ['auth', 'status']); return true; } catch { return false; }
 }
 
+let release = null; // { tag, count }
+function releaseTag() {
+  if (release && release.count < RELEASE_MAX_ASSETS) return release.tag;
+  for (let n = release ? +release.tag.slice(RELEASE_PREFIX.length) : 1; ; n++) {
+    const tag = `${RELEASE_PREFIX}${n}`;
+    let count;
+    try { count = +sh('gh', ['release', 'view', tag, '--json', 'assets', '--jq', '.assets | length']); } catch {
+      sh('gh', ['release', 'create', tag, '--title', `AI-agent gameplay frames (part ${n})`, '--notes',
+        'Frame bundles for datasets/neon-outlaw-agents. One zip per run, named <run_id>-frames.zip; each run\'s meta.json has the direct link. Frame N matches trace rows where "frame": N. All gameplay is synthetic, produced by AI agents (LLM or scripted personas), not human players.']);
+      count = 0;
+    }
+    if (count < RELEASE_MAX_ASSETS) { release = { tag, count }; return tag; }
+  }
+}
+
 function uploadFrames(zip) {
   try {
-    try { sh('gh', ['release', 'view', RELEASE_TAG]); } catch {
-      sh('gh', ['release', 'create', RELEASE_TAG, '--title', 'AI-agent gameplay frames (v1)', '--notes',
-        'Frame bundles for datasets/neon-outlaw-agents. One zip per run, named <run_id>-frames.zip. Frame N matches trace rows where "frame": N. All gameplay is synthetic, produced by LLM agents.']);
-    }
-    sh('gh', ['release', 'upload', RELEASE_TAG, zip, '--clobber']);
-    return true;
+    const tag = releaseTag();
+    sh('gh', ['release', 'upload', tag, zip, '--clobber']);
+    release.count++;
+    return tag;
   } catch (e) {
     log('frame upload failed (kept locally):', String(e.stderr || e.message).slice(0, 200));
     return false;
@@ -303,6 +382,8 @@ async function runOnce(browser, url, persona, runNo, brain) {
   const seed = (Date.now() ^ (runNo * 2654435761)) >>> 0;
   const runId = `${new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14)}_${persona.id}_${brain}`;
   const rnd = makeRng(seed);
+  const V = makeVariation(persona, seed);
+  const P = { ...persona, style: V.style, temperature: V.temperature, rules: V.rules };
   const dir = join(DATASET, 'runs', runId);
   const frameDir = join(dir, 'frames');
   mkdirSync(frameDir, { recursive: true });
@@ -318,16 +399,16 @@ async function runOnce(browser, url, persona, runNo, brain) {
   });
   const actionHelp = await page.evaluate(() => window.__agent.actionHelp);
   const actions = Object.keys(actionHelp);
+  let obs = await page.evaluate((o) => window.__agent.start(o), { spawn: V.spawn, cash: V.cash, seed });
   const startStats = await page.evaluate(() => window.__agent.stats());
-  let obs = await page.evaluate(() => window.__agent.start());
-  const system = systemPrompt(persona, actionHelp);
+  const system = systemPrompt(persona, actionHelp) + (V.goal.text ? `\n\nYOUR GOAL THIS SESSION: ${V.goal.text}. Go for it your own way, in character.` : '');
   const memory = [];
   const steps = [];
   const trace = [];
   let frameCount = 0, parseFails = 0, lastResult = 'just started playing';
   const startedAt = new Date().toISOString();
-  const decisions = Math.round((O.minutes * 60) / O.decision);
-  log(`run ${runId} | ${persona.label} | ${brain} brain | seed ${seed} | ${decisions} decisions | gpu: ${gpu.slice(0, 60)}`);
+  const decisions = Math.round((V.minutes * 60) / O.decision);
+  log(`run ${runId} | ${persona.label} | ${brain} brain | goal ${V.goal.id} | ${V.spawn} spawn | $${V.cash} | seed ${seed} | ${decisions} decisions | gpu: ${gpu.slice(0, 60)}`);
 
   for (let k = 0; k < decisions; k++) {
     const user = `Game time ${Math.round(k * O.decision)}s. Result of your last action: ${lastResult}.
@@ -338,13 +419,13 @@ What do you do next?`;
     let llm = { parsed: null, raw: null, latency: 0 };
     if (brain === 'llm') {
       try {
-        llm = await askLLM([{ role: 'system', content: system }, { role: 'user', content: user }], persona.temperature, actions);
+        llm = await askLLM([{ role: 'system', content: system }, { role: 'user', content: user }], P.temperature, actions);
       } catch (e) {
         log('LLM error:', e.message.slice(0, 160));
         llm = { parsed: null, raw: String(e.message).slice(0, 300), latency: 0 };
       }
     } else {
-      llm.parsed = rulesChoose(persona, obs, memory.at(-1)?.action, lastResult, rnd);
+      llm.parsed = rulesChoose(P, obs, memory.at(-1)?.action, lastResult, rnd);
     }
     let choice = llm.parsed;
     if (!choice || !actions.includes(choice.action)) {
@@ -354,7 +435,7 @@ What do you do next?`;
     const targetId = Number.isInteger(choice.target_id) ? choice.target_id : null;
     const res = await page.evaluate(
       ([a, t, s, sec, fps]) => window.__agent.act(a, t, s, sec, { fps }),
-      [choice.action, targetId, persona.style, O.decision, O.fps]
+      [choice.action, targetId, P.style, O.decision, O.fps]
     );
     const frameStart = frameCount;
     for (const f of res.frames) {
@@ -388,16 +469,17 @@ What do you do next?`;
     dataset: 'neon-outlaw-agents',
     data_type: 'synthetic AI-agent gameplay (not human players)',
     agent: brain === 'llm'
-      ? { kind: 'llm-persona-agent', brain, model: O.model, provider: O.provider, controller: 'neon-outlaw autopilot (src/agent.js)', persona_id: persona.id, persona_label: persona.label, persona_description: persona.description, temperature: persona.temperature, style: persona.style }
-      : { kind: 'scripted-persona-agent', brain, model: null, controller: 'neon-outlaw autopilot (src/agent.js)', policy: 'weighted persona rules (agent/run.mjs rulesChoose)', persona_id: persona.id, persona_label: persona.label, persona_description: persona.description, rules: persona.rules, style: persona.style },
+      ? { kind: 'llm-persona-agent', brain, model: O.model, provider: O.provider, controller: 'neon-outlaw autopilot (src/agent.js)', persona_id: persona.id, persona_label: persona.label, persona_description: persona.description, temperature: P.temperature, style: P.style }
+      : { kind: 'scripted-persona-agent', brain, model: null, controller: 'neon-outlaw autopilot (src/agent.js)', policy: 'weighted persona rules (agent/run.mjs rulesChoose)', persona_id: persona.id, persona_label: persona.label, persona_description: persona.description, rules: P.rules, style: P.style },
+    variation: { goal_id: V.goal.id, goal_text: V.goal.text, spawn: V.spawn, start_cash: V.cash, style_base: persona.style, note: 'style/temperature are the persona values nudged randomly for this run' },
     game: { name: 'Neon Outlaw', version: GAME_VERSION, city_seed: 77031, run_seed: seed, renderer: gpu },
-    settings: { decision_interval_s: O.decision, game_seconds: O.minutes * 60, frame_fps: O.fps, frame_size: [640, 360], trace_hz: 10 },
+    settings: { decision_interval_s: O.decision, game_seconds: V.minutes * 60, frame_fps: O.fps, frame_size: [640, 360], trace_hz: 10 },
     started_at: startedAt,
     ended_at: new Date().toISOString(),
     decisions: steps.length,
     llm_parse_failures: parseFails,
     frames: frameCount,
-    frames_asset: frameCount ? `https://github.com/RahulC47/neon-outlaw/releases/download/${RELEASE_TAG}/${runId}-frames.zip` : null,
+    frames_asset: frameCount ? 'local (not uploaded)' : null,
     summary,
   };
   writeFileSync(join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
@@ -411,12 +493,16 @@ What do you do next?`;
     zipFrames(frameDir, zip);
     if (O.push && ghReady()) uploaded = uploadFrames(zip);
     if (uploaded) {
+      meta.frames_asset = `https://github.com/RahulC47/neon-outlaw/releases/download/${uploaded}/${runId}-frames.zip`;
+      writeFileSync(join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
+    }
+    if (uploaded) {
       rmSync(frameDir, { recursive: true, force: true });
       rmSync(zip, { force: true });
     }
   }
   appendFileSync(join(DATASET, 'index.csv'), [
-    runId, persona.id, brain, brain === 'llm' ? O.model : 'none', brain === 'llm' ? O.provider : 'none', seed, startedAt, O.minutes * 60, steps.length, parseFails,
+    runId, persona.id, brain, V.goal.id, V.spawn, V.cash, brain === 'llm' ? O.model : 'none', brain === 'llm' ? O.provider : 'none', seed, startedAt, V.minutes * 60, steps.length, parseFails,
     summary.cash_earned, summary.jobs_done, summary.carjacks, summary.crimes, summary.max_stars, summary.arrests,
     summary.knockouts, summary.crashes, summary.distance_m, summary.pct_time_in_car, frameCount, uploaded ? meta.frames_asset : 'local',
   ].join(',') + '\n');

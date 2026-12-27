@@ -66,7 +66,7 @@ const EVENT_TEXT = {
 
 export function createAgent(g) {
   const { state, player, vehicles, police, jobs, city, peds, telemetry, renderer, scene, camera, canvas, input } = g;
-  const rng = makeRng(12345);
+  let rng = makeRng(12345);
   const ids = new WeakMap();
   let nextId = 1;
   const idOf = (v) => {
@@ -399,8 +399,17 @@ export function createAgent(g) {
     actions: Object.keys(ACTIONS),
     actionHelp: ACTIONS,
 
-    start() {
+    /** opts: { spawn: 'default' | 'random', cash, seed } — varies the starting situation between runs */
+    start(opts = {}) {
       g.startGame();
+      if (opts.seed != null) rng = makeRng(opts.seed ^ 0x9e3779b9);
+      if (opts.cash != null) g.save.cash = opts.cash;
+      if (opts.spawn === 'random') {
+        const r = makeRng(opts.seed ?? 1);
+        const p = randomSidewalkPoint(r, player.pos, 40, 300);
+        player.spawn(p.x, p.z, r.next() * Math.PI * 2);
+        state.camYaw = player.heading;
+      }
       input.active = true;
       eventCursor = 0;
       gameTime = 0;
