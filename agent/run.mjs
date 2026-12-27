@@ -342,12 +342,42 @@ function releaseTag() {
 function uploadFrames(zip) {
   try {
     const tag = releaseTag();
-    sh('gh', ['release', 'upload', tag, zip, '--clobber']);
+    for (let attempt = 1; ; attempt++) {
+      try { sh('gh', ['release', 'upload', tag, zip, '--clobber'], { timeout: 600e3 }); break; } catch (e) {
+        if (attempt >= 3) throw e;
+        execFileSync(process.execPath, ['-e', `setTimeout(()=>{}, ${attempt * 15000})`]); // wait, then retry
+      }
+    }
     release.count++;
     return tag;
   } catch (e) {
     log('frame upload failed (kept locally):', String(e.stderr || e.message).slice(0, 200));
     return false;
+  }
+}
+
+// Upload frames of earlier runs that could not be uploaded (e.g. network down).
+function retryPendingUploads() {
+  if (!O.push || !ghReady()) return;
+  const idxPath = join(DATASET, 'index.csv');
+  for (const runId of readdirSync(join(DATASET, 'runs'))) {
+    const dir = join(DATASET, 'runs', runId);
+    const metaPath = join(dir, 'meta.json');
+    if (!existsSync(join(dir, 'frames')) || !existsSync(metaPath)) continue;
+    const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+    if (String(meta.frames_asset).startsWith('https://')) continue;
+    const zip = join(DATASET, '_work', `${runId}-frames.zip`);
+    mkdirSync(dirname(zip), { recursive: true });
+    if (!existsSync(zip)) zipFrames(join(dir, 'frames'), zip);
+    const tag = uploadFrames(zip);
+    if (!tag) return; // still offline; try again after the next run
+    meta.frames_asset = `https://github.com/RahulC47/neon-outlaw/releases/download/${tag}/${runId}-frames.zip`;
+    writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+    const lines = readFileSync(idxPath, 'utf8').split('\n').map((l) => (l.startsWith(runId + ',') ? l.replace(/,local$/, ',' + meta.frames_asset) : l));
+    writeFileSync(idxPath, lines.join('\n'));
+    rmSync(join(dir, 'frames'), { recursive: true, force: true });
+    rmSync(zip, { force: true });
+    log('uploaded pending frames for', runId);
   }
 }
 
@@ -508,6 +538,7 @@ What do you do next?`;
   ].join(',') + '\n');
   regenerateReadmeStats();
   log(`done ${runId}: cash +${summary.cash_earned}, jobs ${summary.jobs_done}, crimes ${summary.crimes}, max stars ${summary.max_stars}, ${frameCount} frames`);
+  retryPendingUploads();
   commitRun(`data: agent run ${runId} (${persona.label}, ${brain} brain, ${steps.length} decisions)`);
   return meta;
 }
@@ -533,11 +564,14 @@ async function main() {
     args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
   });
   const deadline = O.hours ? Date.now() + O.hours * 3600e3 : Infinity;
+  // continue the persona rotation where the dataset left off, so restarts don't favour the first persona
+  const done = readFileSync(join(DATASET, 'index.csv'), 'utf8').trim().split('\n').length - 1;
+  const offset = done - (done % brains.length);
   let n = 0;
   let stop = false;
   process.on('SIGINT', () => { log('stopping after this run (Ctrl+C again to quit now)'); if (stop) process.exit(1); stop = true; });
   while (!stop && Date.now() < deadline && (!O.runs || n < O.runs)) {
-    const persona = PERSONAS[Math.floor(n / brains.length) % PERSONAS.length];
+    const persona = PERSONAS[Math.floor((n + offset) / brains.length) % PERSONAS.length];
     const brain = brains[n % brains.length];
     try {
       await runOnce(browser, url, persona, n, brain);
