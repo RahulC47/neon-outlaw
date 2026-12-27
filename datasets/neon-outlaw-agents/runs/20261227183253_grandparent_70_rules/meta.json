@@ -1,0 +1,93 @@
+{
+  "run_id": "20261227183253_grandparent_70_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "grandparent_70",
+    "persona_label": "70-year-old first-time gamer",
+    "persona_description": "You are Ruth, 70, playing a video game for the first time because your grandson set it up. You are unsure what the buttons do, you react slowly and drive very carefully, and you sometimes get lost or stop to look around. You are polite and avoid anything that seems naughty. You'd like to try one of those jobs.",
+    "rules": {
+      "job_focus": 0.5,
+      "persistence": 0.6,
+      "when_wanted": "go_to_paint_shop",
+      "action_weights": {
+        "look_around": 2,
+        "wait": 1.5,
+        "explore_on_foot": 1.5,
+        "go_to_job": 1.5,
+        "follow_objective": 1.5,
+        "drive_around": 1,
+        "get_in_nearest_car": 1,
+        "honk_horn": 0.2,
+        "chase_police_car": 3,
+        "drive_fast": 2,
+        "flee_police": 3
+      }
+    },
+    "style": {
+      "speed": 0.35367009155219414,
+      "caution": 1,
+      "lane": 0.8976105489581823,
+      "jitter": 0.1643663009107113,
+      "delay": 28,
+      "jumpRate": 0,
+      "hornRate": 0.012679685846902431
+    }
+  },
+  "variation": {
+    "goal_id": "wanted_escape",
+    "goal_text": "get 3 wanted stars, then escape the police",
+    "spawn": "random",
+    "start_cash": 1000,
+    "style_base": {
+      "speed": 0.35,
+      "caution": 1,
+      "lane": 0.8,
+      "jitter": 0.16,
+      "delay": 22,
+      "jumpRate": 0,
+      "hornRate": 0.01
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 2954348435,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 180,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T18:32:54.186Z",
+  "ended_at": "2026-12-27T18:33:01.932Z",
+  "decisions": 60,
+  "llm_parse_failures": 0,
+  "frames": 180,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227183253_grandparent_70_rules-frames.zip",
+  "summary": {
+    "cash_earned": -150,
+    "jobs_done": 0,
+    "carjacks": 0,
+    "crimes": 1,
+    "max_stars": 1,
+    "arrests": 0,
+    "knockouts": 1,
+    "crashes": 7,
+    "distance_m": 899,
+    "pct_time_in_car": 60
+  }
+}
