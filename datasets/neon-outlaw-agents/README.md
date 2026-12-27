@@ -11,16 +11,16 @@ AI agents with different player personas, from a 5-year-old child to a 70-year-o
 ## Stats
 
 <!-- STATS:START -->
-_Updated 2026-12-27 20:28 UTC by agent/run.mjs_
+_Updated 2026-12-27 20:32 UTC by agent/run.mjs_
 
-**67 runs**, **5.0 hours** of gameplay, **5980 decisions**, **17940 frames**.
+**68 runs**, **5.0 hours** of gameplay, **6060 decisions**, **18180 frames**.
 
 | Persona | Runs | Game min | Cash/run | Jobs/run | Crimes/run | Max stars | Crashes/run | % in car |
 |---|---|---|---|---|---|---|---|---|
 | kid_5 | 9 | 38 | -66.7 | 0.0 | 7.0 | 2.1 | 15.0 | 64.8 |
 | kid_8 | 8 | 31 | 79.3 | 0.4 | 12.1 | 2.9 | 20.9 | 64.1 |
 | teen_15_thrill | 8 | 38 | 36.1 | 0.6 | 11.4 | 2.3 | 18.8 | 57.4 |
-| careful_adult_35 | 10 | 54 | 762.2 | 1.5 | 4.9 | 1.8 | 8.8 | 52.1 |
+| careful_adult_35 | 11 | 58 | 670.2 | 1.4 | 5.3 | 1.9 | 8.7 | 48.4 |
 | speedrunner_22 | 8 | 34 | 622.6 | 1.6 | 6.4 | 1.8 | 15.0 | 62.0 |
 | tourist_explorer_28 | 8 | 37 | 165.9 | 0.3 | 4.4 | 0.9 | 5.6 | 28.8 |
 | grandparent_70 | 8 | 30 | -18.8 | 0.0 | 0.4 | 0.3 | 3.0 | 36.8 |
