@@ -1,0 +1,2 @@
+run_id,persona,brain,goal,spawn,start_cash,model,provider,seed,started_at,game_seconds,decisions,llm_parse_failures,cash_earned,jobs_done,carjacks,crimes,max_stars,arrests,knockouts,crashes,distance_m,pct_time_in_car,frames,frames_asset
+20261227181615_kid_5_llm,kid_5,llm,steal_police_car,default,1000,qwen3:4b-instruct,ollama,3099046099,2026-12-27T18:16:18.192Z,240,80,0,0,0,3,0,0,0,0,1,856,32,240,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227181615_kid_5_llm-frames.zip
