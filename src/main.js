@@ -631,8 +631,13 @@ function step(dt) {
   }
 }
 function frame() {
-  step(Math.min(clock.getDelta(), 1 / 20));
-  renderer.render(scene, camera);
+  const dt = Math.min(clock.getDelta(), 1 / 20);
+  // When an AI agent drives, it owns the clock: the game only advances inside agent steps,
+  // so every simulated tick is recorded and nothing moves while the agent is thinking.
+  if (!agentInput.active) {
+    step(dt);
+    renderer.render(scene, camera);
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
