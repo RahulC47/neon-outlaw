@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Neon Outlaw: a free open-world 3D browser game. Steal cars, run getaway jobs and races, and outrun the police in a neon city." />
+    <title>Neon Outlaw</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <section id="menu" class="panel">
+      <h1>NEON<span>OUTLAW</span></h1>
+      <p class="tag">Steal rides. Run jobs. Outrun the heat.</p>
+      <button id="play" class="primary">Play</button>
+      <div class="controls">
+        <div><b>On foot</b></div><div><b>Driving</b></div>
+        <div><kbd>WASD</kbd> move &nbsp;<kbd>Shift</kbd> sprint</div><div><kbd>W</kbd><kbd>S</kbd> gas / brake</div>
+        <div><kbd>Space</kbd> jump</div><div><kbd>A</kbd><kbd>D</kbd> steer &nbsp;<kbd>Space</kbd> handbrake</div>
+        <div><kbd>F</kbd> get in / carjack</div><div><kbd>F</kbd> get out &nbsp;<kbd>H</kbd> horn &nbsp;<kbd>R</kbd> radio</div>
+        <div><kbd>Mouse</kbd> / <kbd>Q</kbd><kbd>E</kbd> camera</div><div><kbd>P</kbd> pause &nbsp;<kbd>M</kbd> mute</div>
+      </div>
+      <p class="how"><b class="yellow">Yellow markers</b> are jobs that pay cash. Crimes raise your <b class="red">heat</b>. Stay away from the cops to cool down, or pay for a new paint job at a <b class="green">green</b> paint shop.</p>
+      <p id="touch-note" class="small hidden">Best played on a computer with a keyboard and mouse.</p>
+      <div id="menu-stats" class="stats"></div>
+      <div class="row">
+        <button class="mute">Sound: on</button>
+        <button class="export">Export my play data</button>
+      </div>
+      <p id="run-count" class="small"></p>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div id="topright">
+        <div id="cash">$0000000</div>
+        <div id="stars"></div>
+        <div id="heat-status"></div>
+        <div class="bar"><div id="health-fill"></div><span>HEALTH</span></div>
+        <div class="bar car hidden" id="carbar"><div id="car-fill"></div><span>CAR</span></div>
+      </div>
+      <div id="job" class="hidden">
+        <div id="job-title"></div>
+        <div id="job-obj"></div>
+        <div id="job-timer"></div>
+      </div>
+      <canvas id="minimap" width="210" height="210"></canvas>
+      <div id="radio" class="hidden">NEON FM</div>
+      <div id="prompt"></div>
+      <div id="message"></div>
+      <div id="arrest" class="hidden"><span>GETTING ARRESTED</span><div id="arrest-fill"></div></div>
+    </section>
+
+    <section id="paused" class="panel hidden">
+      <h2>Paused</h2>
+      <button id="resume" class="primary">Resume</button>
+      <button id="to-menu">Main menu</button>
+      <button class="mute">Sound: on</button>
+      <p class="small">Click the game to capture the mouse for camera control. Press Esc to release it.</p>
+    </section>
+
+    <section id="down" class="panel hidden">
+      <h2 id="down-title">ARRESTED</h2>
+      <p id="down-sub" class="big-sub"></p>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
