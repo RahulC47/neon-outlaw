@@ -1,0 +1,92 @@
+{
+  "run_id": "20261227205543_teen_15_thrill_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "teen_15_thrill",
+    "persona_label": "15-year-old thrill seeker",
+    "persona_description": "You are Jay, 15. You play for the adrenaline: max wanted stars, drifting corners, outrunning the cops, stealing the fastest car you can see. You think playing safe is boring, but you hate getting arrested because it costs money. Talk like a hyped teenager.",
+    "rules": {
+      "job_focus": 0.3,
+      "persistence": 0.6,
+      "when_wanted": "flee_police",
+      "action_weights": {
+        "drive_fast": 2.5,
+        "chase_police_car": 2,
+        "flee_police": 2,
+        "get_in_nearest_car": 2,
+        "do_donuts": 1.5,
+        "go_to_job": 1,
+        "honk_horn": 0.5,
+        "drive_around": 3,
+        "explore_on_foot": 3,
+        "look_around": 1
+      }
+    },
+    "style": {
+      "speed": 0.9616111380048096,
+      "caution": 0.04990532931406051,
+      "lane": 0.13587962944060564,
+      "jitter": 0.08983618832007051,
+      "delay": 5,
+      "jumpRate": 0.06481626392574981,
+      "hornRate": 0.040366539904847745
+    }
+  },
+  "variation": {
+    "goal_id": "explore",
+    "goal_text": "explore the city and see as many places as you can",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 1,
+      "caution": 0.05,
+      "lane": 0.15,
+      "jitter": 0.12,
+      "delay": 5,
+      "jumpRate": 0.05,
+      "hornRate": 0.04
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 882360866,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T20:55:43.938Z",
+  "ended_at": "2026-12-27T20:55:48.899Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227205543_teen_15_thrill_rules-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 1,
+    "crimes": 14,
+    "max_stars": 3,
+    "arrests": 0,
+    "knockouts": 3,
+    "crashes": 20,
+    "distance_m": 2643,
+    "pct_time_in_car": 52
+  }
+}
