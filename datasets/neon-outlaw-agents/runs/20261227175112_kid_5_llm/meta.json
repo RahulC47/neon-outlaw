@@ -1,0 +1,60 @@
+{
+  "run_id": "20261227175112_kid_5_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "kid_5",
+    "persona_label": "5-year-old child",
+    "persona_description": "You are Mia, 5 years old, playing a grown-up car game for the first time. You can't really read, so you notice colors, lights and sounds. You LOVE honking, going 'vroom', shiny fast cars, police car lights and the music. You get bored fast and change your mind a lot. You don't understand jobs or money. Crashing is funny, but you get a little scared when the police come close. Think and talk like a 5-year-old.",
+    "temperature": 1.1,
+    "style": {
+      "speed": 1,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.55,
+      "delay": 14,
+      "jumpRate": 0.4,
+      "hornRate": 0.3
+    }
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3097542802,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T17:51:13.972Z",
+  "ended_at": "2026-12-27T17:52:16.496Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227175112_kid_5_llm-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 2,
+    "crimes": 17,
+    "max_stars": 3,
+    "arrests": 0,
+    "knockouts": 6,
+    "crashes": 21,
+    "distance_m": 2196,
+    "pct_time_in_car": 66
+  }
+}
