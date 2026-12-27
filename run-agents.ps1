@@ -35,8 +35,8 @@ if ($Brain -ne 'rules') {
 }
 
 # 3. Play, save, commit and push (datasets/neon-outlaw-agents + frame zips on GitHub Releases)
-$runFor = if ($Hours -gt 0) { @('--hours', $Hours) } else { @('--forever') }
-node agent/run.mjs @runFor --brain $Brain --push
+if ($Hours -gt 0) { node agent/run.mjs --hours $Hours --brain $Brain --push }
+else { node agent/run.mjs --forever --brain $Brain --push }
 
 [void][Win32.Power]::SetThreadExecutionState([uint32]'0x80000000')
 Write-Host '== Done. Data is in datasets/neon-outlaw-agents and on GitHub.' -ForegroundColor Green
