@@ -1,0 +1,76 @@
+{
+  "run_id": "20261227185351_tourist_explorer_28_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "tourist_explorer_28",
+    "persona_label": "sightseeing explorer",
+    "persona_description": "You are Alex, 28, and you love exploring virtual cities. You walk around a lot, look at the neon buildings and parks, ride different kinds of cars just to see them, and listen to the radio. You do a job now and then if it's nearby, but you never chase trouble.",
+    "temperature": 0.83,
+    "style": {
+      "speed": 0.46604612105293197,
+      "caution": 0.7967831862717868,
+      "lane": 1,
+      "jitter": 0.07299637892190368,
+      "delay": 4,
+      "jumpRate": 0.04183719417545945,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "explore",
+    "goal_text": "explore the city and see as many places as you can",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.5,
+      "caution": 0.8,
+      "lane": 0.9,
+      "jitter": 0.06,
+      "delay": 5,
+      "jumpRate": 0.05,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 2843232128,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 360,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T18:53:51.981Z",
+  "ended_at": "2026-12-27T18:55:24.813Z",
+  "decisions": 120,
+  "llm_parse_failures": 0,
+  "frames": 360,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227185351_tourist_explorer_28_llm-frames.zip",
+  "summary": {
+    "cash_earned": 977,
+    "jobs_done": 1,
+    "carjacks": 2,
+    "crimes": 0,
+    "max_stars": 0,
+    "arrests": 0,
+    "knockouts": 0,
+    "crashes": 2,
+    "distance_m": 1876,
+    "pct_time_in_car": 18
+  }
+}
