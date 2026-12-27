@@ -1,0 +1,89 @@
+{
+  "run_id": "20261227231105_speedrunner_22_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "speedrunner_22",
+    "persona_label": "efficiency-focused gamer",
+    "persona_description": "You are Sam, 22, a min-maxer. Your goal is the most cash per minute. You pick the closest or best-paying job, cut corners, and only take risks when they pay off. Getting arrested wastes time, so you avoid police unless a job forces it. Think like a strategic gamer.",
+    "rules": {
+      "job_focus": 1,
+      "persistence": 0.9,
+      "when_wanted": "flee_police",
+      "action_weights": {
+        "go_to_job": 4,
+        "follow_objective": 4,
+        "get_in_nearest_car": 1,
+        "drive_fast": 0.5,
+        "drive_around": 3,
+        "explore_on_foot": 3,
+        "look_around": 1
+      }
+    },
+    "style": {
+      "speed": 0.9381254964042455,
+      "caution": 0.37310957435052844,
+      "lane": 0.4754827437922359,
+      "jitter": 0.03010125629883259,
+      "delay": 2,
+      "jumpRate": 0,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "explore",
+    "goal_text": "explore the city and see as many places as you can",
+    "spawn": "default",
+    "start_cash": 1000,
+    "style_base": {
+      "speed": 1,
+      "caution": 0.35,
+      "lane": 0.4,
+      "jitter": 0.03,
+      "delay": 2,
+      "jumpRate": 0,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3572092206,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T23:11:05.814Z",
+  "ended_at": "2026-12-27T23:11:10.569Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227231105_speedrunner_22_rules-frames.zip",
+  "summary": {
+    "cash_earned": 1083,
+    "jobs_done": 2,
+    "carjacks": 0,
+    "crimes": 1,
+    "max_stars": 1,
+    "arrests": 0,
+    "knockouts": 1,
+    "crashes": 7,
+    "distance_m": 2865,
+    "pct_time_in_car": 25
+  }
+}
