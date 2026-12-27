@@ -254,11 +254,8 @@ async function llmReachable() {
 function ensureDatasetFiles() {
   mkdirSync(join(DATASET, 'runs'), { recursive: true });
   writeFileSync(join(DATASET, 'personas.json'), JSON.stringify(ALL_PERSONAS, null, 2));
-  // drop runs that were cut off (no meta.json) by a crash or Ctrl+C
-  for (const d of readdirSync(join(DATASET, 'runs'))) {
-    if (!existsSync(join(DATASET, 'runs', d, 'meta.json'))) { rmSync(join(DATASET, 'runs', d), { recursive: true, force: true }); log('removed unfinished run', d); }
-  }
   const idx = join(DATASET, 'index.csv');
+  dropUnfinishedRuns(DATASET);
   if (existsSync(idx)) {
     // upgrade an older index to the current columns
     const lines = readFileSync(idx, 'utf8').trim().split('\n');
@@ -552,6 +549,19 @@ What do you do next?`;
   return meta;
 }
 
+// A run counts only once it has a row in index.csv; anything else was cut off by a crash or a stop.
+function dropUnfinishedRuns(ds) {
+  if (!existsSync(join(ds, 'runs'))) return;
+  const idx = join(ds, 'index.csv');
+  const listed = new Set(existsSync(idx) ? readFileSync(idx, 'utf8').split('\n').map((l) => l.split(',')[0]) : []);
+  for (const d of readdirSync(join(ds, 'runs'))) {
+    if (listed.has(d)) continue;
+    rmSync(join(ds, 'runs', d), { recursive: true, force: true });
+    try { sh('git', ['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', join(ds, 'runs', d)]); } catch { /* not tracked */ }
+    log('removed unfinished run', d);
+  }
+}
+
 // ---------------- one RL run ----------------
 async function runRlOnce(browser, url, runNo) {
   const ckpts = listCheckpoints(RL_CKPTS);
@@ -559,6 +569,7 @@ async function runRlOnce(browser, url, runNo) {
   const pickRnd = makeRng(seed);
   const ckptFile = ckpts[Math.floor(pickRnd() * ckpts.length)]; // uniform over skill stages
   ensureRlDataset(RL_DATASET);
+  if (runNo < 3) dropUnfinishedRuns(RL_DATASET);
   const r = await recordRlRun({ browser, url, ckptFile, outDir: RL_DATASET, seed, fps: 2 });
   let asset = 'local';
   if (r.frames) {
