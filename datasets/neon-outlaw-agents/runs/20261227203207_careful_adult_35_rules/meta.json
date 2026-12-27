@@ -73,7 +73,7 @@
   "decisions": 60,
   "llm_parse_failures": 0,
   "frames": 180,
-  "frames_asset": "local (not uploaded)",
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227203207_careful_adult_35_rules-frames.zip",
   "summary": {
     "cash_earned": 0,
     "jobs_done": 0,
