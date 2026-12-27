@@ -146,3 +146,4 @@ run_id,policy_iter,policy_env_steps,stage_mean_return,seed,started_at,return,che
 20261227211638_rl_iter0030,30,307200,54.773,593933762,2026-12-27T21:16:38.548Z,24.905,4,8,wrecked,10.8,86.6,100,2,0,108,22,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227211638_rl_iter0030-frames.zip
 20261227211643_rl_iter0008,8,81920,19.73,2574965394,2026-12-27T21:16:44.219Z,20.92,4,8,wrecked,9.2,85.5,100,2,0,92,19,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227211643_rl_iter0008-frames.zip
 20261227212011_rl_iter0001,1,10240,-0.092,1101553617,2026-12-27T21:20:12.045Z,-0.45,0,8,stuck,24.4,5.2,0,0,0,244,49,local
+20261227212013_rl_iter0005,5,51200,10.588,3352562005,2026-12-27T21:20:14.120Z,0.387,1,8,stuck,18.3,5,13,1,0,183,37,local
