@@ -16,7 +16,7 @@ A neural network learns to drive Neon Outlaw with PPO. Snapshots taken during tr
 node agent/rl/train.mjs --iters 300 --workers 10 --steps 1024
 ```
 
-This takes about 8–13 s per iteration on a 16-thread laptop, so 300 iterations take about 45 minutes. It doesn't need a GPU or Python.
+This takes about 8–13 s per iteration on a 16-thread laptop, so 300 iterations take about 45 minutes. It doesn't need a GPU or Python. Use `--resume` to continue from the last checkpoint. The game is built into `dist-rl/`, so a data generator that is already running isn't disturbed.
 
 ## Record
 
