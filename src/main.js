@@ -17,7 +17,7 @@ import { makeRng } from './rng.js';
 // ---------- renderer / scene ----------
 const canvas = document.getElementById('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // cap for weaker laptops
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,7 +45,7 @@ const police = new Police(scene, rng, vehicles);
 const jobs = new Jobs(scene, rng, city);
 const hud = new Hud(city);
 const telemetry = new Telemetry();
-const SPAWN = new THREE.Vector3(20, 0, 10.5);
+const SPAWN = new THREE.Vector3(22, 0, 9.4);
 
 const SAVE_KEY = 'neon-outlaw.save.v1';
 const save = Object.assign({ cash: 0, jobs: 0, bestStars: 0, arrests: 0, knockouts: 0, carsStolen: 0 }, safeParse(localStorage.getItem(SAVE_KEY)));
@@ -343,7 +343,7 @@ function startGame() {
   if (!state.started) {
     state.started = true;
     player.spawn(SPAWN.x, SPAWN.z, Math.PI);
-    addParked({ x: 26, z: 6.4, heading: -Math.PI / 2 }, 'sports', 0xff2d55);
+    addParked({ x: 22, z: 6.4, heading: -Math.PI / 2 }, 'sports', 0xff2d55);
     for (const s of city.parkingSpots.slice(0, 12)) if (d2d(s, SPAWN) > 12) addParked(s, rng.pick(['sedan', 'taxi', 'van', 'sedan']));
     traffic.populate(SPAWN);
     peds.populate(SPAWN);
@@ -636,7 +636,7 @@ requestAnimationFrame(frame);
 // Hook for automated playtests: inspect state and step the simulation
 // without requestAnimationFrame (which pauses in hidden tabs).
 window.__game = {
-  state, player, vehicles, police, jobs, traffic, peds, save, setKey,
+  state, player, vehicles, police, jobs, traffic, peds, save, setKey, city,
   enter: tryEnterCar, exit: exitCar,
   tick(seconds, dt = 1 / 60) {
     for (let t = 0; t < seconds; t += dt) step(dt);
