@@ -1,0 +1,93 @@
+{
+  "run_id": "20261227184035_kid_8_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "kid_8",
+    "persona_label": "8-year-old child",
+    "persona_description": "You are Leo, 8 years old. You understand simple goals like 'win the race' or 'get money' and you feel proud when you earn cash. You love sports cars and going fast, and you sometimes forget the rules. You think police chases are exciting but you don't want to get caught. You get distracted by cool stuff. Think and talk like an 8-year-old.",
+    "rules": {
+      "job_focus": 0.4,
+      "persistence": 0.5,
+      "when_wanted": "flee_police",
+      "action_weights": {
+        "drive_fast": 2,
+        "go_to_job": 1.5,
+        "follow_objective": 1.5,
+        "drive_around": 5.5,
+        "get_in_nearest_car": 1.5,
+        "honk_horn": 1,
+        "do_donuts": 1,
+        "flee_police": 1,
+        "chase_police_car": 0.7,
+        "toggle_radio": 0.5,
+        "explore_on_foot": 0.5
+      }
+    },
+    "style": {
+      "speed": 0.695284126305487,
+      "caution": 0.4618721990287304,
+      "lane": 0.3035941935237497,
+      "jitter": 0.20937290350906554,
+      "delay": 7,
+      "jumpRate": 0.15992502791108565,
+      "hornRate": 0.06552830484136939
+    }
+  },
+  "variation": {
+    "goal_id": "no_crash",
+    "goal_text": "drive around for a long time without crashing into anything",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.9,
+      "caution": 0.2,
+      "lane": 0.3,
+      "jitter": 0.28,
+      "delay": 9,
+      "jumpRate": 0.15,
+      "hornRate": 0.08
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 114552947,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T18:40:36.511Z",
+  "ended_at": "2026-12-27T18:40:46.666Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227184035_kid_8_rules-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 1,
+    "crimes": 5,
+    "max_stars": 2,
+    "arrests": 0,
+    "knockouts": 2,
+    "crashes": 16,
+    "distance_m": 3952,
+    "pct_time_in_car": 76
+  }
+}
