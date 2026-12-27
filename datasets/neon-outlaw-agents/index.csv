@@ -1,3 +1,4 @@
 run_id,persona,brain,model,provider,seed,started_at,game_seconds,decisions,llm_parse_failures,cash_earned,jobs_done,carjacks,crimes,max_stars,arrests,knockouts,crashes,distance_m,pct_time_in_car,frames,frames_asset
 20261227175112_kid_5_llm,kid_5,llm,qwen3:4b-instruct,ollama,3097542802,2026-12-27T17:51:13.972Z,240,80,0,0,0,2,17,3,0,6,21,2196,66,240,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227175112_kid_5_llm-frames.zip
 20261227175338_kid_5_rules,kid_5,rules,none,none,647333320,2026-12-27T17:53:39.440Z,240,80,0,50,1,2,14,3,0,4,20,2756,75,240,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227175338_kid_5_rules-frames.zip
+20261227175459_kid_8_llm,kid_8,llm,qwen3:4b-instruct,ollama,2227881512,2026-12-27T17:54:59.519Z,240,80,0,0,0,2,18,3,1,5,22,2703,67,240,https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227175459_kid_8_llm-frames.zip
