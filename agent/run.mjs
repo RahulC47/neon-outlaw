@@ -11,11 +11,12 @@
 // Usage: node agent/run.mjs [--hours 8] [--runs N] [--minutes 4] [--push]
 //        [--personas kid_5,kid_8] [--model qwen3:4b-instruct]
 //        [--provider ollama|openai] [--base-url http://127.0.0.1:11434]
-//        [--forever] [--no-vary] [--out DIR] [--brain llm|rules|mix] [--decision 3] [--fps 1] [--no-frames] [--headed]
+//        [--forever] [--no-vary] [--out DIR] [--brain llm|rules|rl|mix] [--decision 3] [--fps 1] [--no-frames] [--headed]
 //
 // Brains: "llm" asks the language model every decision (slow, has in-character
 // thoughts). "rules" picks actions from each persona's weighted rule table (no
-// LLM, fast, no thoughts). "mix" alternates them run by run.
+// LLM, fast, no thoughts). "rl" replays a saved reinforcement-learning policy at a
+// random skill stage (beginner to expert). "mix" rotates through all of them.
 // See agent/README.md.
 
 import { createServer } from 'node:http';
@@ -25,10 +26,13 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
+import { listCheckpoints, ensureRlDataset, recordRlRun, appendRlIndex, regenerateRlStats } from './rl/record.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_ARG = process.argv.indexOf('--out');
 const DATASET = OUT_ARG > 0 ? resolve(process.argv[OUT_ARG + 1]) : join(ROOT, 'datasets', 'neon-outlaw-agents');
+const RL_DATASET = OUT_ARG > 0 ? DATASET + '-rl' : join(ROOT, 'datasets', 'neon-outlaw-rl');
+const RL_CKPTS = join(ROOT, 'agent', 'rl', 'checkpoints');
 const RELEASE_PREFIX = 'agent-frames-v';
 const RELEASE_MAX_ASSETS = 950; // GitHub allows 1000 files per release
 const GAME_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
@@ -358,15 +362,18 @@ function uploadFrames(zip) {
 
 // Upload frames of earlier runs that could not be uploaded (e.g. network down).
 function retryPendingUploads() {
+  for (const ds of [DATASET, RL_DATASET]) if (existsSync(join(ds, 'runs'))) retryPendingIn(ds);
+}
+function retryPendingIn(ds) {
   if (!O.push || !ghReady()) return;
-  const idxPath = join(DATASET, 'index.csv');
-  for (const runId of readdirSync(join(DATASET, 'runs'))) {
-    const dir = join(DATASET, 'runs', runId);
+  const idxPath = join(ds, 'index.csv');
+  for (const runId of readdirSync(join(ds, 'runs'))) {
+    const dir = join(ds, 'runs', runId);
     const metaPath = join(dir, 'meta.json');
     if (!existsSync(join(dir, 'frames')) || !existsSync(metaPath)) continue;
     const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
     if (String(meta.frames_asset).startsWith('https://')) continue;
-    const zip = join(DATASET, '_work', `${runId}-frames.zip`);
+    const zip = join(ds, '_work', `${runId}-frames.zip`);
     mkdirSync(dirname(zip), { recursive: true });
     if (!existsSync(zip)) zipFrames(join(dir, 'frames'), zip);
     const tag = uploadFrames(zip);
@@ -382,12 +389,14 @@ function retryPendingUploads() {
 }
 
 // Commit only the dataset folder (never other work in progress), one commit per run.
+const DATA_PATHS = ['datasets/neon-outlaw-agents', 'datasets/neon-outlaw-rl'];
 function commitRun(msg) {
   if (!O.push) return;
   try {
-    sh('git', ['add', '--', 'datasets/neon-outlaw-agents']);
-    if (!sh('git', ['diff', '--cached', '--name-only', '--', 'datasets/neon-outlaw-agents'])) return;
-    sh('git', ['commit', '-q', '-m', msg, '--', 'datasets/neon-outlaw-agents']);
+    const paths = DATA_PATHS.filter((p) => existsSync(join(ROOT, p)));
+    sh('git', ['add', '--', ...paths]);
+    if (!sh('git', ['diff', '--cached', '--name-only', '--', ...paths])) return;
+    sh('git', ['commit', '-q', '-m', msg, '--', ...paths]);
   } catch (e) {
     log('git commit failed:', String(e.stderr || e.message).slice(0, 200));
   }
@@ -543,6 +552,35 @@ What do you do next?`;
   return meta;
 }
 
+// ---------------- one RL run ----------------
+async function runRlOnce(browser, url, runNo) {
+  const ckpts = listCheckpoints(RL_CKPTS);
+  const seed = (Date.now() ^ (runNo * 2246822519)) >>> 0;
+  const pickRnd = makeRng(seed);
+  const ckptFile = ckpts[Math.floor(pickRnd() * ckpts.length)]; // uniform over skill stages
+  ensureRlDataset(RL_DATASET);
+  const r = await recordRlRun({ browser, url, ckptFile, outDir: RL_DATASET, seed, fps: 2 });
+  let asset = 'local';
+  if (r.frames) {
+    const zip = join(RL_DATASET, '_work', `${r.runId}-frames.zip`);
+    mkdirSync(dirname(zip), { recursive: true });
+    zipFrames(r.frameDir, zip);
+    const tag = O.push && ghReady() ? uploadFrames(zip) : false;
+    if (tag) {
+      asset = r.meta.frames_asset = `https://github.com/RahulC47/neon-outlaw/releases/download/${tag}/${r.runId}-frames.zip`;
+      writeFileSync(join(r.dir, 'meta.json'), JSON.stringify(r.meta, null, 2));
+      rmSync(r.frameDir, { recursive: true, force: true });
+      rmSync(zip, { force: true });
+    }
+  }
+  appendRlIndex(RL_DATASET, r.meta, asset);
+  regenerateRlStats(RL_DATASET);
+  const e = r.meta.episode || {};
+  log(`done ${r.runId}: skill iter ${r.meta.agent.policy_iter}, ${e.outcome}, ${e.checkpoints}/${e.route_len} checkpoints, ${e.avg_speed_kmh} km/h, ${r.frames} frames`);
+  retryPendingUploads();
+  commitRun(`data: rl episode ${r.runId} (skill stage iter ${r.meta.agent.policy_iter}, ${e.outcome})`);
+}
+
 // ---------------- main ----------------
 async function main() {
   log(`Neon Outlaw agent runner | model ${O.model} via ${O.provider} @ ${O.baseUrl} | personas: ${PERSONAS.map((p) => p.id).join(', ')}`);
@@ -551,11 +589,15 @@ async function main() {
     sh(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--logLevel', 'error']);
   }
   ensureDatasetFiles();
-  let brains = O.brain === 'mix' ? ['llm', 'rules'] : [O.brain];
+  const hasRl = listCheckpoints(RL_CKPTS).length >= 2;
+  let brains = O.brain === 'mix' ? ['llm', 'rules', ...(hasRl ? ['rl'] : [])] : [O.brain];
+  if (brains.includes('rl') && !hasRl) throw new Error('No RL checkpoints in agent/rl/checkpoints. Train first: node agent/rl/train.mjs');
   if (brains.includes('llm') && !(await llmReachable())) {
-    log(`LLM not reachable at ${O.baseUrl} (is Ollama running?). Using the rules brain only.`);
-    brains = ['rules'];
+    log(`LLM not reachable at ${O.baseUrl} (is Ollama running?). Skipping the LLM brain.`);
+    brains = brains.filter((b) => b !== 'llm');
+    if (!brains.length) brains = ['rules'];
   }
+  log(`brains: ${brains.join(', ')}`);
   const server = await serve(join(ROOT, 'dist'));
   const url = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({
@@ -574,9 +616,10 @@ async function main() {
     const persona = PERSONAS[Math.floor((n + offset) / brains.length) % PERSONAS.length];
     const brain = brains[n % brains.length];
     try {
-      await runOnce(browser, url, persona, n, brain);
+      if (brain === 'rl') await runRlOnce(browser, url, n);
+      else await runOnce(browser, url, persona, n, brain);
     } catch (e) {
-      log(`run failed (${persona.id}):`, e.stack || e.message);
+      log(`run failed (${brain === 'rl' ? 'rl' : persona.id}):`, e.stack || e.message);
     }
     n++;
   }

@@ -64,6 +64,12 @@ The data is all clearly labeled as synthetic.
 - Dataset and datasheet: [`datasets/neon-outlaw-agents/`](datasets/neon-outlaw-agents/README.md)
 - How it works and how to run it: [`agent/README.md`](agent/README.md). In short, double-click `run-agents.cmd`.
 
+## Reinforcement-learning dataset
+
+A neural-network driver learns the game from scratch with PPO. It is saved at about 25 skill stages and replayed, which gives a **beginner → expert** driving dataset with observations, actions, rewards and frames.
+- Dataset and datasheet: [`datasets/neon-outlaw-rl/`](datasets/neon-outlaw-rl/README.md)
+- Training code: [`agent/rl/`](agent/rl/README.md)
+
 ## Tech
 [three.js](https://threejs.org) · [Vite](https://vitejs.dev) · GitHub Pages (`npm run deploy`; an Actions workflow is ready in `ci/pages.yml`)
 

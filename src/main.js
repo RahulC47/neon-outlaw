@@ -11,6 +11,7 @@ import { Effects } from './effects.js';
 import { Hud } from './hud.js';
 import { initInput, readInput, setKey, agentInput } from './input.js';
 import { createAgent } from './agent.js';
+import { createRl } from './rl.js';
 import * as audio from './audio.js';
 import { Telemetry, exportRuns, loadRuns } from './telemetry.js';
 import { makeRng } from './rng.js';
@@ -67,7 +68,7 @@ scene.add(arrow);
 
 const state = {
   mode: 'menu', started: false, car: null, camYaw: Math.PI, camPitch: 0.32, lastMouse: -99, time: 0, shake: 0,
-  downTimer: 0, prompt: '', locked: false, atShop: false, houseClock: 0, smokeClock: 0, lastStars: 0, lifeStars: 0, lifeJobs: 0,
+  downTimer: 0, training: false, pedHits: 0, prompt: '', locked: false, atShop: false, houseClock: 0, smokeClock: 0, lastStars: 0, lifeStars: 0, lifeJobs: 0,
 };
 const camPos = new THREE.Vector3(0, 40, 60);
 const tmp = new THREE.Vector3();
@@ -118,6 +119,7 @@ function nearestCar(maxD = 3.8) {
 }
 
 function crime(points, type) {
+  if (state.training) return; // RL training: pure driving task, no police
   const before = police.stars;
   police.crime(points);
   telemetry.event('crime', { type, stars: police.stars });
@@ -235,6 +237,7 @@ function hitPlayerOnFoot() {
 
 function onPedHit(p, v) {
   if (v === state.car) {
+    state.pedHits++;
     crime(1.2, 'hit_pedestrian');
     audio.sfx.thud();
   }
@@ -454,7 +457,7 @@ function update(dt) {
     if (v === car || v.ai === 'lane' || v.ai === 'police') continue;
     if (v.speed > 0.05) v.drive(dt, { throttle: 0, steer: 0, handbrake: true });
   }
-  const pres = police.update(dt, { target: focus, targetVel: focusVel, playerSpeed: speed, onFoot: !car });
+  const pres = state.training ? null : police.update(dt, { target: focus, targetVel: focusVel, playerSpeed: speed, onFoot: !car });
   if (pres === 'arrested') return down('ARRESTED');
   if (pres === 'evaded') {
     audio.sfx.evaded();
@@ -465,7 +468,7 @@ function update(dt) {
   if (!car) hitPlayerOnFoot();
   peds.update(dt, focus, vehicles, car, onPedHit);
   updateWrecks(dt, focus);
-  const jobPrompt = jobs.update(dt, jobCtx(focus));
+  const jobPrompt = state.training ? '' : jobs.update(dt, jobCtx(focus));
   paintShop();
   effects.update(dt);
   if (player.health <= 0) return down('KNOCKED OUT');
@@ -657,4 +660,10 @@ window.__game = {
 window.__agent = createAgent({
   state, player, vehicles, police, jobs, city, peds, telemetry, renderer, scene, camera, canvas, input: agentInput,
   step, startGame, save,
+});
+
+// Reinforcement-learning environment used by agent/rl/*.mjs (see agent/rl/README.md)
+window.__rl = createRl({
+  state, player, vehicles, police, city, peds, renderer, scene, camera, canvas, input: agentInput,
+  step, startGame, addParked, removeVehicle,
 });
