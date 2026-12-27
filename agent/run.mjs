@@ -259,7 +259,7 @@ function ensureDatasetFiles() {
   dropUnfinishedRuns(DATASET);
   if (existsSync(idx)) {
     // upgrade an older index to the current columns
-    const lines = readFileSync(idx, 'utf8').trim().split('\n');
+    const lines = readFileSync(idx, 'utf8').trim().split(/\r?\n/); // tolerate CRLF from git on Windows
     const head = lines[0].split(',');
     if (lines[0] !== INDEX_HEADER) {
       const cols = INDEX_HEADER.split(',');
@@ -297,7 +297,7 @@ function summarize(steps, trace, startStats, endStats) {
 }
 
 function regenerateReadmeStats() {
-  const rows = readFileSync(join(DATASET, 'index.csv'), 'utf8').trim().split('\n');
+  const rows = readFileSync(join(DATASET, 'index.csv'), 'utf8').trim().split(/\r?\n/);
   const head = rows.shift().split(',');
   const recs = rows.map((r) => Object.fromEntries(r.split(',').map((v, i) => [head[i], v])));
   const by = {};
@@ -378,7 +378,7 @@ function retryPendingIn(ds) {
     if (!tag) return; // still offline; try again after the next run
     meta.frames_asset = `https://github.com/RahulC47/neon-outlaw/releases/download/${tag}/${runId}-frames.zip`;
     writeFileSync(metaPath, JSON.stringify(meta, null, 2));
-    const lines = readFileSync(idxPath, 'utf8').split('\n').map((l) => (l.startsWith(runId + ',') ? l.replace(/,local$/, ',' + meta.frames_asset) : l));
+    const lines = readFileSync(idxPath, 'utf8').split(/\r?\n/).map((l) => (l.startsWith(runId + ',') ? l.replace(/,local$/, ',' + meta.frames_asset) : l));
     writeFileSync(idxPath, lines.join('\n'));
     rmSync(join(dir, 'frames'), { recursive: true, force: true });
     rmSync(zip, { force: true });
@@ -554,7 +554,7 @@ What do you do next?`;
 function dropUnfinishedRuns(ds) {
   if (!existsSync(join(ds, 'runs'))) return;
   const idx = join(ds, 'index.csv');
-  const listed = new Set(existsSync(idx) ? readFileSync(idx, 'utf8').split('\n').map((l) => l.split(',')[0]) : []);
+  const listed = new Set(existsSync(idx) ? readFileSync(idx, 'utf8').split(/\r?\n/).map((l) => l.split(',')[0]) : []);
   for (const d of readdirSync(join(ds, 'runs'))) {
     if (listed.has(d)) continue;
     rmSync(join(ds, 'runs', d), { recursive: true, force: true });
@@ -619,7 +619,7 @@ async function main() {
   });
   const deadline = O.hours ? Date.now() + O.hours * 3600e3 : Infinity;
   // continue the persona rotation where the dataset left off, so restarts don't favour the first persona
-  const done = readFileSync(join(DATASET, 'index.csv'), 'utf8').trim().split('\n').length - 1;
+  const done = readFileSync(join(DATASET, 'index.csv'), 'utf8').trim().split(/\r?\n/).length - 1;
   const offset = done - (done % brains.length);
   let n = 0;
   let stop = false;

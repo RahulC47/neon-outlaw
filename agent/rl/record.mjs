@@ -78,7 +78,7 @@ export function appendRlIndex(outDir, meta, framesAsset) {
 }
 
 export function regenerateRlStats(outDir) {
-  const lines = readFileSync(join(outDir, 'index.csv'), 'utf8').trim().split('\n');
+  const lines = readFileSync(join(outDir, 'index.csv'), 'utf8').trim().split(/\r?\n/);
   const head = lines.shift().split(',');
   const recs = lines.map((l) => Object.fromEntries(l.split(',').map((v, i) => [head[i], v])));
   const by = new Map();
