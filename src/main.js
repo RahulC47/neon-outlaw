@@ -9,7 +9,8 @@ import { Jobs } from './missions.js';
 import { Player, lerpAngle } from './player.js';
 import { Effects } from './effects.js';
 import { Hud } from './hud.js';
-import { initInput, readInput, setKey } from './input.js';
+import { initInput, readInput, setKey, agentInput } from './input.js';
+import { createAgent } from './agent.js';
 import * as audio from './audio.js';
 import { Telemetry, exportRuns, loadRuns } from './telemetry.js';
 import { makeRng } from './rng.js';
@@ -35,7 +36,8 @@ resize();
 // ---------- world ----------
 const SEED = 77031;
 const city = buildCity(scene, SEED);
-const rng = makeRng((Date.now() ^ 0x5bd1e995) >>> 0);
+const params = new URLSearchParams(location.search);
+const rng = makeRng(params.has('seed') ? +params.get('seed') >>> 0 : (Date.now() ^ 0x5bd1e995) >>> 0);
 const vehicles = [];
 const effects = new Effects(scene);
 const player = new Player(scene);
@@ -199,6 +201,7 @@ function collideVehicles() {
         if (A === car || B === car) {
           const other = A === car ? B : A;
           other.lastHitByPlayer = true;
+          telemetry.event('crash', { into: other.ai === 'police' ? 'police car' : other.type, impact: Math.round(impact) });
           audio.sfx.crash(impact);
           state.shake = Math.min(1, state.shake + impact / 25);
           effects.sparks(tmp.addVectors(A.pos, B.pos).multiplyScalar(0.5), 8);
@@ -430,6 +433,7 @@ function update(dt) {
     }
     const impact = car.drive(dt, { throttle: inp.throttle, steer: inp.steer, handbrake: inp.handbrake });
     if (impact > 5) {
+      if (impact > 9) telemetry.event('crash', { into: 'wall', impact: Math.round(impact) });
       audio.sfx.crash(impact);
       state.shake = Math.min(1, state.shake + impact / 30);
       effects.sparks(car.pos, 6);
@@ -643,3 +647,9 @@ window.__game = {
     renderer.render(scene, camera);
   },
 };
+
+// AI-agent API used by agent/run.mjs (see agent/README.md)
+window.__agent = createAgent({
+  state, player, vehicles, police, jobs, city, peds, telemetry, renderer, scene, camera, canvas, input: agentInput,
+  step, startGame, save,
+});

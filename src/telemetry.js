@@ -9,6 +9,7 @@ export class Telemetry {
   constructor() {
     this.run = null;
     this.clock = 0;
+    this.all = []; // every event across lives (read by the AI-agent API)
   }
 
   start(seed) {
@@ -32,7 +33,10 @@ export class Telemetry {
   }
 
   event(type, data = {}) {
-    if (this.run) this.run.events.push({ t: this.now(), type, ...data });
+    // `event` holds the event name so data fields like `type` (car type, job type) can't overwrite it
+    const e = { t: this.run ? this.now() : 0, event: type, ...data };
+    if (this.run) this.run.events.push(e);
+    this.all.push(e);
   }
 
   sample(dt, row) {

@@ -1,0 +1,57 @@
+# AI agents that play Neon Outlaw
+
+`agent/run.mjs` plays the real game build in headless Edge and writes labeled datasets to `datasets/neon-outlaw-agents/`. See the [dataset datasheet](../datasets/neon-outlaw-agents/README.md).
+
+## One command (morning run)
+
+Double-click **`run-agents.cmd`** in the repo folder, or run:
+
+```powershell
+.\run-agents.cmd 8 mix
+```
+
+This plays for 8 hours with both brains. It keeps the laptop awake while the window is open, starts Ollama if needed, commits each run, pushes to GitHub every 10 minutes, and uploads frame zips to a GitHub Release. Press **Ctrl+C** once to stop after the current run. Everything recorded up to then is kept and pushed.
+
+## Options
+
+```
+node agent/run.mjs [--hours 8 | --runs N] [--minutes 4] [--brain mix|llm|rules]
+                   [--personas kid_5,kid_8] [--decision 3] [--fps 1] [--no-frames]
+                   [--model qwen3:4b-instruct] [--provider ollama|openai] [--base-url URL]
+                   [--push] [--push-every 10] [--headed]
+```
+
+- `--brain llm`: the local LLM picks every action and writes an in-character thought. It takes about 40 s of real time per 2 minutes of game time.
+- `--brain rules`: no LLM. Each persona's weighted habits pick the actions. It takes about 7 s per 2 minutes of game time.
+- `--brain mix` (default): alternates the two, run by run. If the LLM can't be reached, the runner uses rules only.
+- `--headed`: shows the browser window so you can watch.
+
+## Other models (DeepSeek, LM Studio, llama.cpp, vLLM…)
+
+Any OpenAI-compatible server works:
+
+```powershell
+$env:AGENT_API_KEY="..."   # only if the server needs one
+node agent/run.mjs --provider openai --base-url http://127.0.0.1:1234 --model your-model --runs 4
+```
+
+## Add a persona
+
+Add an entry to `agent/personas.json` with these fields:
+- `description`: the prompt for the LLM
+- `temperature`
+- `style`: autopilot settings
+  - `speed`: 0–1
+  - `caution`: 0–1
+  - `lane`: 0–1, lane discipline
+  - `jitter`: steering noise
+  - `delay`: reaction delay in frames
+  - `jumpRate`
+  - `hornRate`
+- `rules`: used by the rules brain
+  - `job_focus`
+  - `persistence`
+  - `when_wanted`
+  - `action_weights`
+
+The game-side API is `window.__agent` in `src/agent.js`: `start()`, `observe()`, `act(action, targetId, style, seconds, {fps})` and `stats()`.

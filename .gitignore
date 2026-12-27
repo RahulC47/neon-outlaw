@@ -4,3 +4,7 @@ release/
 *.log
 .DS_Store
 .env
+# raw per-run working files (frames are bundled into GitHub Releases)
+datasets/**/frames/
+datasets/**/_work/
+agent/logs/

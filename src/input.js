@@ -23,7 +23,25 @@ export function initInput(canvas, { onKey, onLockChange }) {
   document.addEventListener('pointerlockchange', () => onLockChange?.(document.pointerLockElement === canvas));
 }
 
+// When an AI agent is playing, its controller writes here instead of the keyboard.
+export const agentInput = {
+  active: false, moveX: 0, moveZ: 0, throttle: 0, steer: 0, sprint: false, handbrake: false,
+  jump: false, action: false, horn: false, radio: false,
+};
+
 export function readInput() {
+  if (agentInput.active) {
+    const a = agentInput;
+    const out = {
+      moveZ: a.moveZ, moveX: a.moveX, throttle: a.throttle, steer: a.steer, sprint: a.sprint,
+      jump: a.jump, handbrake: a.handbrake, action: a.action, horn: a.horn, radio: a.radio,
+      camKeys: 0, camDX: 0, camDY: 0,
+    };
+    a.jump = a.action = a.horn = a.radio = false; // edge-triggered
+    pressed.clear();
+    mdx = mdy = 0;
+    return out;
+  }
   const k = (...c) => c.some((x) => keys.has(x));
   const p = (...c) => c.some((x) => pressed.has(x));
   const fwd = (k('KeyW', 'ArrowUp') ? 1 : 0) - (k('KeyS', 'ArrowDown') ? 1 : 0);

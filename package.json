@@ -9,12 +9,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "zip": "node scripts/zip-build.mjs",
-    "deploy": "node scripts/deploy-pages.mjs"
+    "deploy": "node scripts/deploy-pages.mjs",
+    "agents": "node agent/run.mjs --hours 8 --brain mix --push",
+    "agents:test": "node agent/run.mjs --runs 2 --minutes 1"
   },
   "dependencies": {
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.1",
     "vite": "^6.0.0"
   }
 }

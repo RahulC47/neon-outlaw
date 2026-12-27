@@ -63,6 +63,7 @@ Three offers are always on the map, shown as yellow markers. A new one appears w
 - **Events:** enter_car / exit_car (carjack flag), crime (type, stars), job_start / job_done / job_fail, checkpoint, evaded, arrested, knocked_out, explosion, respray, hit_by_car.
 - **Trace (4 Hz):** `t_ms, x, z, heading, speed, in_car, stars, throttle, steer, handbrake_or_sprint, cash`.
 - The city seed is fixed (`SEED` in `src/main.js`), so every trace replays on the same map.
+- **AI-agent play:** `src/agent.js` exposes `window.__agent`, which gives an observation, runs a high-level action through an autopilot, and returns frames plus a 10 Hz input trace. `agent/run.mjs` drives it with an LLM or with rule-based personas. The output goes to `datasets/neon-outlaw-agents/` (see the datasheet there).
 
 ## 9. Roadmap
 - Mobile touch controls

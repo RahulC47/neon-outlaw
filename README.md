@@ -52,6 +52,18 @@ src/telemetry.js  local gameplay logging + JSON export
 docs/GDD.md       game design document
 ```
 
+## AI-agent dataset
+
+AI agents play the game in different personas, from a 5-year-old to a 70-year-old first-timer, and record what they see, decide and press:
+- an observation for each decision
+- an LLM's in-character reasoning (LLM runs only)
+- a 10 Hz control trace
+- frames that match the trace
+
+The data is all clearly labeled as synthetic.
+- Dataset and datasheet: [`datasets/neon-outlaw-agents/`](datasets/neon-outlaw-agents/README.md)
+- How it works and how to run it: [`agent/README.md`](agent/README.md). In short, double-click `run-agents.cmd`.
+
 ## Tech
 [three.js](https://threejs.org) · [Vite](https://vitejs.dev) · GitHub Pages (`npm run deploy`; an Actions workflow is ready in `ci/pages.yml`)
 
