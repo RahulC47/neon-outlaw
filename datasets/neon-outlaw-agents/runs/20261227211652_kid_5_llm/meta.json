@@ -60,7 +60,7 @@
   "decisions": 60,
   "llm_parse_failures": 0,
   "frames": 180,
-  "frames_asset": "local (not uploaded)",
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227211652_kid_5_llm-frames.zip",
   "summary": {
     "cash_earned": 376,
     "jobs_done": 1,
