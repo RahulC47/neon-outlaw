@@ -54,6 +54,7 @@ const O = {
   fps: flag('no-frames') ? 0 : +opt('fps', 1),
   brain: opt('brain', 'mix'),
   pushEveryMin: +opt('push-every', 10),
+  rlPerSlot: +opt('rl-per-slot', 5), // RL episodes are short, so record several per turn
   model: opt('model', process.env.AGENT_MODEL || 'qwen3:4b-instruct'),
   provider: opt('provider', process.env.AGENT_PROVIDER || 'ollama'),
   baseUrl: opt('base-url', process.env.AGENT_BASE_URL || 'http://127.0.0.1:11434'),
@@ -627,7 +628,7 @@ async function main() {
     const persona = PERSONAS[Math.floor((n + offset) / brains.length) % PERSONAS.length];
     const brain = brains[n % brains.length];
     try {
-      if (brain === 'rl') await runRlOnce(browser, url, n);
+      if (brain === 'rl') for (let k = 0; k < O.rlPerSlot && !stop; k++) await runRlOnce(browser, url, n * 100 + k);
       else await runOnce(browser, url, persona, n, brain);
     } catch (e) {
       log(`run failed (${brain === 'rl' ? 'rl' : persona.id}):`, e.stack || e.message);

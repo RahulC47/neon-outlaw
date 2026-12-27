@@ -16,11 +16,11 @@ A neural network learns to drive Neon Outlaw with PPO. Snapshots taken during tr
 node agent/rl/train.mjs --iters 300 --workers 10 --steps 1024
 ```
 
-This takes about 13 s per iteration on a 16-thread laptop, so 300 iterations take about an hour. It doesn't need a GPU or Python. Use `--resume` to continue from the last checkpoint. The game is built into `dist-rl/`, so a data generator that is already running isn't disturbed.
+This takes about 8–13 s per iteration on a 16-thread laptop, so 300 iterations take about 45 minutes. It doesn't need a GPU or Python.
 
 ## Record
 
-The nonstop generator (`run-agents.cmd`) uses RL as a third brain whenever checkpoints exist. Each RL run picks a random skill stage and records one episode. To record only RL episodes:
+The nonstop generator (`run-agents.cmd`) uses RL as a third brain whenever checkpoints exist. On each RL turn it records 5 episodes (`--rl-per-slot`), each at a random skill stage. To record only RL episodes:
 
 ```powershell
 node agent/run.mjs --brain rl --runs 50 --push
