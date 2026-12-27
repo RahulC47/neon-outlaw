@@ -60,7 +60,7 @@
   "decisions": 120,
   "llm_parse_failures": 0,
   "frames": 360,
-  "frames_asset": "local (not uploaded)",
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227192508_tourist_explorer_28_llm-frames.zip",
   "summary": {
     "cash_earned": 0,
     "jobs_done": 0,
