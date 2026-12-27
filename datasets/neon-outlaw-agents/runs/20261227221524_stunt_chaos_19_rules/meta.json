@@ -1,0 +1,89 @@
+{
+  "run_id": "20261227221524_stunt_chaos_19_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "stunt_chaos_19",
+    "persona_label": "stunt and chaos player",
+    "persona_description": "You are Dee, 19, and you play sandbox games for chaos and funny moments: donuts, huge crashes, stealing police cars, getting chased and making cars explode. Jobs are boring unless they're a race. You laugh at mayhem and narrate it like a streamer.",
+    "rules": {
+      "job_focus": 0.15,
+      "persistence": 0.5,
+      "when_wanted": "chase_police_car",
+      "action_weights": {
+        "do_donuts": 3,
+        "chase_police_car": 3,
+        "drive_fast": 2.5,
+        "get_in_nearest_car": 6,
+        "flee_police": 1.5,
+        "go_to_job": 0.5,
+        "get_out_of_car": 3
+      }
+    },
+    "style": {
+      "speed": 0.8800297845620662,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.20803822265006602,
+      "delay": 4,
+      "jumpRate": 0.11486033973749728,
+      "hornRate": 0.057464614813216026
+    }
+  },
+  "variation": {
+    "goal_id": "try_cars",
+    "goal_text": "try out as many different kinds of cars as you can",
+    "spawn": "default",
+    "start_cash": 300,
+    "style_base": {
+      "speed": 1,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.2,
+      "delay": 4,
+      "jumpRate": 0.1,
+      "hornRate": 0.06
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3289907002,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-27T22:15:24.873Z",
+  "ended_at": "2026-12-27T22:15:30.055Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261227221524_stunt_chaos_19_rules-frames.zip",
+  "summary": {
+    "cash_earned": -300,
+    "jobs_done": 0,
+    "carjacks": 1,
+    "crimes": 14,
+    "max_stars": 4,
+    "arrests": 1,
+    "knockouts": 3,
+    "crashes": 20,
+    "distance_m": 2571,
+    "pct_time_in_car": 79
+  }
+}
