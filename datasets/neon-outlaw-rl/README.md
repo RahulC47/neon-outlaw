@@ -9,9 +9,9 @@ Each episode in this dataset replays one saved stage. So the dataset covers the 
 ## Stats
 
 <!-- STATS:START -->
-_Updated 2026-12-27 21:06 UTC by agent/run.mjs_
+_Updated 2026-12-27 21:07 UTC by agent/run.mjs_
 
-**133 episodes**, **0.72 hours** of driving, **25946 decisions**, **5246 frames**.
+**134 episodes**, **0.72 hours** of driving, **26076 decisions**, **5272 frames**.
 
 | Skill stage (training iteration) | Experience (env steps) | Episodes | Mean return | Checkpoints (of 8) | Finished | Crashed | Stuck | Avg speed km/h |
 |---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ _Updated 2026-12-27 21:06 UTC by agent/run.mjs_
 | 175 | 1792000 | 14 | 63.12 | 8.0 | 100% | 0% | 0% | 92.7 |
 | 200 | 2048000 | 1 | 63.05 | 8.0 | 100% | 0% | 0% | 100.1 |
 | 250 | 2560000 | 1 | 62.26 | 8.0 | 100% | 0% | 0% | 90.3 |
-| 300 | 3072000 | 10 | 60.58 | 7.8 | 90% | 10% | 0% | 96.7 |
+| 300 | 3072000 | 11 | 58.37 | 7.6 | 82% | 18% | 0% | 96.4 |
 <!-- STATS:END -->
 
 ## Task
