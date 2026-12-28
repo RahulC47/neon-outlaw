@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-28 05:24 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-28 05:25 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 425 | 30.7 | 36820 | 110460 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 426 | 30.8 | 36940 | 110820 |
 | [RL learning agents](neon-outlaw-rl/) | 690 | 3.6 | 128416 | 25950 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 27, kid_5/rules 26, kid_8/llm 26, kid_8/rules 26, teen_15_thrill/llm 26, teen_15_thrill/rules 26, careful_adult_35/llm 28, careful_adult_35/rules 28, speedrunner_22/llm 27, speedrunner_22/rules 26, tourist_explorer_28/llm 26, tourist_explorer_28/rules 26, grandparent_70/llm 28, grandparent_70/rules 27, stunt_chaos_19/llm 26, stunt_chaos_19/rules 26.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 27, kid_5/rules 26, kid_8/llm 26, kid_8/rules 26, teen_15_thrill/llm 26, teen_15_thrill/rules 26, careful_adult_35/llm 28, careful_adult_35/rules 28, speedrunner_22/llm 27, speedrunner_22/rules 27, tourist_explorer_28/llm 26, tourist_explorer_28/rules 26, grandparent_70/llm 28, grandparent_70/rules 27, stunt_chaos_19/llm 26, stunt_chaos_19/rules 26.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,9 +32,9 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–107 | 955 | 18269 | 170.7 |
 | 108–214 | 1017 | 27205 | 83.5 |
 | 215–321 | 1045 | 33841 | 62.0 |
-| 322–425 | 1065 | 39134 | 50.9 |
+| 322–426 | 1065 | 39219 | 51.2 |
 
-The newest runs add about 31% as many new situations as the first ones did. The map itself is essentially covered: the last 107 runs reached 20 new map squares. This is why collection has a target instead of running forever.
+The newest runs add about 30% as many new situations as the first ones did. The map itself is essentially covered: the last 107 runs reached 20 new map squares. This is why collection has a target instead of running forever.
 
 ## Persona distinctness
 
@@ -45,8 +45,8 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | kid_5 | 53 | 2.20 | 0.17 | 0.01 | 4.30 | 69.36 | 2.49 | kid_8 (0.48) |
 | kid_8 | 52 | 2.35 | 0.15 | 0.09 | 4.31 | 58.75 | 2.44 | teen_15_thrill (0.46) |
 | teen_15_thrill | 52 | 2.29 | 0.20 | 0.12 | 4.10 | 63.23 | 2.15 | kid_8 (0.46) |
-| careful_adult_35 | 56 | 0.75 | 0.05 | 0.18 | 1.46 | 45.77 | 1.29 | tourist_explorer_28 (0.57) |
-| speedrunner_22 | 53 | 1.56 | 0.17 | 0.41 | 3.52 | 60.04 | 2.19 | teen_15_thrill (1.10) |
+| careful_adult_35 | 56 | 0.75 | 0.05 | 0.18 | 1.46 | 45.77 | 1.29 | tourist_explorer_28 (0.58) |
+| speedrunner_22 | 54 | 1.56 | 0.16 | 0.40 | 3.50 | 60.11 | 2.22 | teen_15_thrill (1.10) |
 | tourist_explorer_28 | 52 | 0.84 | 0.11 | 0.08 | 1.31 | 44.33 | 1.33 | grandparent_70 (0.36) |
 | grandparent_70 | 55 | 0.76 | 0.09 | 0.01 | 1.64 | 39.27 | 1.31 | tourist_explorer_28 (0.36) |
 | stunt_chaos_19 | 52 | 3.14 | 0.23 | 0.06 | 5.55 | 71.12 | 2.75 | kid_5 (0.78) |
@@ -56,7 +56,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
 | llm | 214 | 6.6 | 0.54 | 4.4 |
-| rules | 211 | 8.3 | 0.54 | 4.3 |
+| rules | 212 | 8.3 | 0.53 | 4.3 |
 
 ## RL skill stages
 
