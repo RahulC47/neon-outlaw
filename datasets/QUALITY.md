@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-28 03:40 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-28 03:41 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -14,7 +14,7 @@ This report answers three questions a data buyer asks before using the data:
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
 | [Persona agents](neon-outlaw-agents/) (LLM and rules) | 340 | 24.6 | 29500 | 88500 |
-| [RL learning agents](neon-outlaw-rl/) | 655 | 3.4 | 122386 | 24729 |
+| [RL learning agents](neon-outlaw-rl/) | 656 | 3.4 | 122562 | 24765 |
 
 ## Collection targets
 
@@ -85,7 +85,7 @@ One row per saved training stage. Iteration 0 is an untrained network; iteration
 | 150 | 30 | 80% | 20% | 0% | 89 | 58.3 |
 | 175 | 44 | 91% | 9% | 0% | 91 | 61.0 |
 | 200 | 27 | 93% | 7% | 0% | 95 | 60.9 |
-| 250 | 24 | 88% | 13% | 0% | 91 | 58.2 |
+| 250 | 25 | 88% | 12% | 0% | 91 | 58.4 |
 | 300 | 41 | 93% | 7% | 0% | 97 | 61.1 |
 
 ## Known limits
