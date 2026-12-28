@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-28 03:55 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-28 03:56 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 349 | 25.2 | 30260 | 90780 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 350 | 25.3 | 30340 | 91020 |
 | [RL learning agents](neon-outlaw-rl/) | 680 | 3.5 | 126672 | 25597 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 22, kid_5/rules 21, kid_8/llm 21, kid_8/rules 21, teen_15_thrill/llm 21, teen_15_thrill/rules 21, careful_adult_35/llm 23, careful_adult_35/rules 23, speedrunner_22/llm 22, speedrunner_22/rules 22, tourist_explorer_28/llm 22, tourist_explorer_28/rules 22, grandparent_70/llm 24, grandparent_70/rules 22, stunt_chaos_19/llm 21, stunt_chaos_19/rules 21.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 22, kid_5/rules 21, kid_8/llm 21, kid_8/rules 21, teen_15_thrill/llm 21, teen_15_thrill/rules 21, careful_adult_35/llm 23, careful_adult_35/rules 23, speedrunner_22/llm 22, speedrunner_22/rules 22, tourist_explorer_28/llm 22, tourist_explorer_28/rules 22, grandparent_70/llm 24, grandparent_70/rules 23, stunt_chaos_19/llm 21, stunt_chaos_19/rules 21.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,7 +32,7 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–88 | 925 | 16150 | 183.5 |
 | 89–176 | 1002 | 24174 | 91.2 |
 | 177–264 | 1035 | 30724 | 74.4 |
-| 265–349 | 1052 | 35150 | 52.1 |
+| 265–350 | 1052 | 35160 | 51.6 |
 
 The newest runs add about 28% as many new situations as the first ones did. The map itself is essentially covered: the last 88 runs reached 17 new map squares. This is why collection has a target instead of running forever.
 
@@ -47,8 +47,8 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | teen_15_thrill | 42 | 2.36 | 0.19 | 0.10 | 4.11 | 61.76 | 2.29 | kid_8 (0.33) |
 | careful_adult_35 | 46 | 0.84 | 0.06 | 0.18 | 1.50 | 44.15 | 1.41 | tourist_explorer_28 (0.55) |
 | speedrunner_22 | 44 | 1.59 | 0.15 | 0.43 | 3.62 | 61.61 | 2.25 | teen_15_thrill (1.17) |
-| tourist_explorer_28 | 44 | 0.84 | 0.11 | 0.07 | 1.25 | 44.39 | 1.20 | grandparent_70 (0.39) |
-| grandparent_70 | 46 | 0.61 | 0.08 | 0.01 | 1.56 | 38.85 | 1.17 | tourist_explorer_28 (0.39) |
+| tourist_explorer_28 | 44 | 0.84 | 0.11 | 0.07 | 1.25 | 44.39 | 1.20 | grandparent_70 (0.40) |
+| grandparent_70 | 47 | 0.60 | 0.08 | 0.02 | 1.53 | 38.47 | 1.15 | tourist_explorer_28 (0.40) |
 | stunt_chaos_19 | 42 | 2.91 | 0.23 | 0.05 | 5.28 | 70.40 | 2.57 | kid_5 (0.61) |
 
 **Pairs that play much alike:** kid_5 and teen_15_thrill; kid_8 and teen_15_thrill; grandparent_70 and tourist_explorer_28. Treat each pair as close variants of one player type. Their LLM runs still differ in the reasons the agent gives.
@@ -56,7 +56,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
 | llm | 176 | 6.6 | 0.51 | 4.4 |
-| rules | 173 | 8.3 | 0.53 | 4.3 |
+| rules | 174 | 8.2 | 0.53 | 4.3 |
 
 ## RL skill stages
 
