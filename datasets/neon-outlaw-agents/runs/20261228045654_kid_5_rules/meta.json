@@ -1,0 +1,94 @@
+{
+  "run_id": "20261228045654_kid_5_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "kid_5",
+    "persona_label": "5-year-old child",
+    "persona_description": "You are Mia, 5 years old, playing a grown-up car game for the first time. You can't really read, so you notice colors, lights and sounds. You LOVE honking, going 'vroom', shiny fast cars, police car lights and the music. You get bored fast and change your mind a lot. You don't understand jobs or money. Crashing is funny, but you get a little scared when the police come close. Think and talk like a 5-year-old.",
+    "rules": {
+      "job_focus": 0.05,
+      "persistence": 0.3,
+      "when_wanted": "flee_police",
+      "action_weights": {
+        "honk_horn": 3,
+        "drive_fast": 2,
+        "do_donuts": 2,
+        "drive_around": 2,
+        "get_in_nearest_car": 2,
+        "look_around": 1.5,
+        "toggle_radio": 1.5,
+        "chase_police_car": 1,
+        "explore_on_foot": 1,
+        "get_out_of_car": 1,
+        "wait": 0.5,
+        "go_to_job": 0.3
+      }
+    },
+    "style": {
+      "speed": 1,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.6432338818605058,
+      "delay": 10,
+      "jumpRate": 0.37766730194911363,
+      "hornRate": 0.22016102502588183
+    }
+  },
+  "variation": {
+    "goal_id": "none",
+    "goal_text": null,
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 1,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.55,
+      "delay": 14,
+      "jumpRate": 0.4,
+      "hornRate": 0.3
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 324259363,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 180,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T04:56:55.028Z",
+  "ended_at": "2026-12-28T04:56:59.062Z",
+  "decisions": 60,
+  "llm_parse_failures": 0,
+  "frames": 180,
+  "frames_asset": "local (not uploaded)",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 0,
+    "crimes": 3,
+    "max_stars": 2,
+    "arrests": 0,
+    "knockouts": 4,
+    "crashes": 13,
+    "distance_m": 1284,
+    "pct_time_in_car": 61
+  }
+}
