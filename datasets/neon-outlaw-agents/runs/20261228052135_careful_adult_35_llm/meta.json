@@ -1,0 +1,76 @@
+{
+  "run_id": "20261228052135_careful_adult_35_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "careful_adult_35",
+    "persona_label": "careful adult driver",
+    "persona_description": "You are Priya, 35, and you play to relax after work. You drive like in real life: stay in your lane, slow down for turns, avoid hitting anything. You do jobs to earn money but avoid crimes and police. If you get wanted stars by accident you calmly go to the paint shop or lie low.",
+    "temperature": 0.5,
+    "style": {
+      "speed": 0.4380434922443238,
+      "caution": 1,
+      "lane": 1,
+      "jitter": 0.039671975158154967,
+      "delay": 5,
+      "jumpRate": 0,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "no_crash",
+    "goal_text": "drive around for a long time without crashing into anything",
+    "spawn": "random",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.55,
+      "caution": 0.9,
+      "lane": 1,
+      "jitter": 0.04,
+      "delay": 4,
+      "jumpRate": 0,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3562667673,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 180,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T05:21:36.431Z",
+  "ended_at": "2026-12-28T05:22:18.677Z",
+  "decisions": 60,
+  "llm_parse_failures": 0,
+  "frames": 180,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v2/20261228052135_careful_adult_35_llm-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 0,
+    "crimes": 0,
+    "max_stars": 0,
+    "arrests": 0,
+    "knockouts": 0,
+    "crashes": 0,
+    "distance_m": 696,
+    "pct_time_in_car": 0
+  }
+}
