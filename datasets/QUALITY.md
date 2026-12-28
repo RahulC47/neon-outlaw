@@ -14,7 +14,7 @@ This report answers three questions a data buyer asks before using the data:
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
 | [Persona agents](neon-outlaw-agents/) (LLM and rules) | 340 | 24.6 | 29500 | 88500 |
-| [RL learning agents](neon-outlaw-rl/) | 659 | 3.4 | 123099 | 24873 |
+| [RL learning agents](neon-outlaw-rl/) | 660 | 3.4 | 123221 | 24898 |
 
 ## Collection targets
 
@@ -70,7 +70,7 @@ One row per saved training stage. Iteration 0 is an untrained network; iteration
 | 3 | 10 | 0% | 0% | 100% | 11 | 5.0 |
 | 5 | 30 | 0% | 3% | 97% | 19 | 10.0 |
 | 8 | 40 | 10% | 23% | 68% | 38 | 22.3 |
-| 12 | 29 | 21% | 41% | 38% | 56 | 33.6 |
+| 12 | 30 | 20% | 40% | 40% | 54 | 32.6 |
 | 16 | 36 | 28% | 22% | 50% | 55 | 34.7 |
 | 20 | 35 | 71% | 23% | 6% | 72 | 52.9 |
 | 25 | 26 | 81% | 15% | 4% | 81 | 56.8 |
