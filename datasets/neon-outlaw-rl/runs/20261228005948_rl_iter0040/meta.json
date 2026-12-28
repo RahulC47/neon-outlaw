@@ -1,0 +1,104 @@
+{
+  "run_id": "20261228005948_rl_iter0040",
+  "dataset": "neon-outlaw-rl",
+  "data_type": "synthetic AI-agent gameplay (reinforcement-learning policy, not human players)",
+  "agent": {
+    "kind": "rl-policy",
+    "algo": "PPO",
+    "policy_iter": 40,
+    "policy_env_steps": 409600,
+    "stage_training_stats": {
+      "episodes": 59,
+      "mean_return": 55.121,
+      "mean_checkpoints": 7.42,
+      "finish_rate": 0.78,
+      "crash_rate": 0.203,
+      "stuck_rate": 0.017,
+      "avg_speed_kmh": 86
+    },
+    "network": {
+      "pi": [
+        26,
+        64,
+        64,
+        3
+      ],
+      "v": [
+        26,
+        64,
+        64,
+        1
+      ],
+      "activation": "tanh",
+      "gaussian_actions": true
+    },
+    "checkpoint": "agent/rl/checkpoints/iter_0040.json",
+    "sampling": "stochastic (as during training)"
+  },
+  "task": "drive a sedan through 8 intersections (checkpoints) quickly without hitting walls, cars or pedestrians; police and jobs off",
+  "game": {
+    "name": "Neon Outlaw",
+    "city_seed": 77031,
+    "run_seed": 2335996293
+  },
+  "settings": {
+    "decision_hz": 10,
+    "action_repeat": 6,
+    "frame_fps": 2,
+    "frame_size": [
+      640,
+      360
+    ],
+    "obs_size": 26
+  },
+  "started_at": "2026-12-28T00:59:49.229Z",
+  "episode": {
+    "return": 59.106,
+    "steps": 210,
+    "seconds": 21,
+    "checkpoints": 8,
+    "route_len": 8,
+    "outcome": "finished",
+    "damage": 72,
+    "wall_or_car_hits": 4,
+    "ped_hits": 0,
+    "avg_speed_kmh": 75.2,
+    "route": [
+      {
+        "x": -128,
+        "z": 0
+      },
+      {
+        "x": -128,
+        "z": -64
+      },
+      {
+        "x": -128,
+        "z": -128
+      },
+      {
+        "x": -64,
+        "z": -128
+      },
+      {
+        "x": 0,
+        "z": -128
+      },
+      {
+        "x": 0,
+        "z": -192
+      },
+      {
+        "x": 64,
+        "z": -192
+      },
+      {
+        "x": 128,
+        "z": -192
+      }
+    ]
+  },
+  "decisions": 210,
+  "frames": 42,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261228005948_rl_iter0040-frames.zip"
+}
