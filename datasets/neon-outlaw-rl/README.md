@@ -13,7 +13,7 @@ For a per-stage table of finish, wreck and stuck rates, see the [quality report]
 <!-- STATS:START -->
 _Updated 2026-12-28 03:44 UTC by agent/run.mjs_
 
-**663 episodes**, **3.43 hours** of driving, **123639 decisions**, **24983 frames**.
+**664 episodes**, **3.44 hours** of driving, **123814 decisions**, **25018 frames**.
 
 | Skill stage (training iteration) | Experience (env steps) | Episodes | Mean return | Checkpoints (of 8) | Finished | Crashed | Stuck | Avg speed km/h |
 |---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ _Updated 2026-12-28 03:44 UTC by agent/run.mjs_
 | 20 | 204800 | 35 | 52.85 | 7.2 | 71% | 23% | 6% | 72.5 |
 | 25 | 256000 | 27 | 55.24 | 7.4 | 78% | 19% | 4% | 80.1 |
 | 30 | 307200 | 43 | 54.91 | 7.3 | 79% | 19% | 2% | 83.0 |
-| 40 | 409600 | 23 | 53.70 | 7.3 | 78% | 22% | 0% | 89.3 |
+| 40 | 409600 | 24 | 54.02 | 7.3 | 79% | 21% | 0% | 89.4 |
 | 50 | 512000 | 31 | 59.33 | 7.8 | 94% | 6% | 0% | 84.6 |
 | 60 | 614400 | 22 | 58.23 | 7.7 | 86% | 14% | 0% | 89.5 |
 | 75 | 768000 | 26 | 54.59 | 7.3 | 81% | 19% | 0% | 88.2 |
