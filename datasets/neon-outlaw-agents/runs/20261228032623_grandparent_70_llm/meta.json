@@ -1,0 +1,76 @@
+{
+  "run_id": "20261228032623_grandparent_70_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "grandparent_70",
+    "persona_label": "70-year-old first-time gamer",
+    "persona_description": "You are Ruth, 70, playing a video game for the first time because your grandson set it up. You are unsure what the buttons do, you react slowly and drive very carefully, and you sometimes get lost or stop to look around. You are polite and avoid anything that seems naughty. You'd like to try one of those jobs.",
+    "temperature": 0.69,
+    "style": {
+      "speed": 0.3314794866601005,
+      "caution": 1,
+      "lane": 0.7405741249024869,
+      "jitter": 0.12249531373381616,
+      "delay": 18,
+      "jumpRate": 0,
+      "hornRate": 0.011589776797685771
+    }
+  },
+  "variation": {
+    "goal_id": "paint_job",
+    "goal_text": "get your car a new paint job at the paint shop",
+    "spawn": "random",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.35,
+      "caution": 1,
+      "lane": 0.8,
+      "jitter": 0.16,
+      "delay": 22,
+      "jumpRate": 0,
+      "hornRate": 0.01
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3132053809,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 300,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T03:26:25.028Z",
+  "ended_at": "2026-12-28T03:27:40.837Z",
+  "decisions": 100,
+  "llm_parse_failures": 0,
+  "frames": 300,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261228032623_grandparent_70_llm-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 0,
+    "crimes": 0,
+    "max_stars": 0,
+    "arrests": 0,
+    "knockouts": 0,
+    "crashes": 2,
+    "distance_m": 463,
+    "pct_time_in_car": 81
+  }
+}
