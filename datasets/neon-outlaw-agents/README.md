@@ -15,11 +15,11 @@ For coverage, persona distinctness and collection targets, see the [quality repo
 <!-- STATS:START -->
 _Updated 2026-12-28 03:34 UTC by agent/run.mjs_
 
-**337 runs**, **24.4 hours** of gameplay, **29260 decisions**, **87780 frames**.
+**338 runs**, **24.4 hours** of gameplay, **29340 decisions**, **88020 frames**.
 
 | Persona | Runs | Game min | Cash/run | Jobs/run | Crimes/run | Max stars | Crashes/run | % in car |
 |---|---|---|---|---|---|---|---|---|
-| kid_5 | 42 | 179 | -93.4 | 0.0 | 9.5 | 2.5 | 18.7 | 69.0 |
+| kid_5 | 43 | 183 | -91.3 | 0.0 | 9.4 | 2.5 | 18.8 | 69.1 |
 | kid_8 | 40 | 180 | -47.1 | 0.3 | 11.7 | 2.6 | 21.5 | 59.2 |
 | teen_15_thrill | 40 | 161 | 22.4 | 0.4 | 9.8 | 2.3 | 16.9 | 60.9 |
 | careful_adult_35 | 44 | 197 | 546.3 | 0.8 | 3.9 | 1.4 | 6.7 | 43.5 |
