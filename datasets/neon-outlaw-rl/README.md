@@ -11,9 +11,9 @@ Each episode in this dataset replays one saved stage. So the dataset covers the 
 For a per-stage table of finish, wreck and stuck rates, see the [quality report](../QUALITY.md).
 
 <!-- STATS:START -->
-_Updated 2026-12-28 03:50 UTC by agent/run.mjs_
+_Updated 2026-12-28 03:52 UTC by agent/run.mjs_
 
-**675 episodes**, **3.49 hours** of driving, **125764 decisions**, **25413 frames**.
+**676 episodes**, **3.50 hours** of driving, **125930 decisions**, **25447 frames**.
 
 | Skill stage (training iteration) | Experience (env steps) | Episodes | Mean return | Checkpoints (of 8) | Finished | Crashed | Stuck | Avg speed km/h |
 |---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ _Updated 2026-12-28 03:50 UTC by agent/run.mjs_
 | 20 | 204800 | 35 | 52.85 | 7.2 | 71% | 23% | 6% | 72.5 |
 | 25 | 256000 | 28 | 53.52 | 7.2 | 75% | 21% | 4% | 79.1 |
 | 30 | 307200 | 43 | 54.91 | 7.3 | 79% | 19% | 2% | 83.0 |
-| 40 | 409600 | 26 | 54.42 | 7.3 | 81% | 19% | 0% | 88.5 |
+| 40 | 409600 | 27 | 54.72 | 7.4 | 81% | 19% | 0% | 89.0 |
 | 50 | 512000 | 31 | 59.33 | 7.8 | 94% | 6% | 0% | 84.6 |
 | 60 | 614400 | 24 | 58.57 | 7.7 | 88% | 13% | 0% | 89.5 |
 | 75 | 768000 | 30 | 54.73 | 7.3 | 80% | 20% | 0% | 88.1 |
