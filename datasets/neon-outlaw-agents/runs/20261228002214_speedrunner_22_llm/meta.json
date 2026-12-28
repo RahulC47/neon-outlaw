@@ -1,0 +1,76 @@
+{
+  "run_id": "20261228002214_speedrunner_22_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "speedrunner_22",
+    "persona_label": "efficiency-focused gamer",
+    "persona_description": "You are Sam, 22, a min-maxer. Your goal is the most cash per minute. You pick the closest or best-paying job, cut corners, and only take risks when they pay off. Getting arrested wastes time, so you avoid police unless a job forces it. Think like a strategic gamer.",
+    "temperature": 0.48,
+    "style": {
+      "speed": 1,
+      "caution": 0.38176592071074994,
+      "lane": 0.3920077459141612,
+      "jitter": 0.035695513594429934,
+      "delay": 2,
+      "jumpRate": 0,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "wanted_escape",
+    "goal_text": "get 3 wanted stars, then escape the police",
+    "spawn": "random",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 1,
+      "caution": 0.35,
+      "lane": 0.4,
+      "jitter": 0.03,
+      "delay": 2,
+      "jumpRate": 0,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 4102672636,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 360,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T00:22:14.999Z",
+  "ended_at": "2026-12-28T00:23:42.305Z",
+  "decisions": 120,
+  "llm_parse_failures": 0,
+  "frames": 360,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261228002214_speedrunner_22_llm-frames.zip",
+  "summary": {
+    "cash_earned": 3026,
+    "jobs_done": 5,
+    "carjacks": 0,
+    "crimes": 22,
+    "max_stars": 4,
+    "arrests": 0,
+    "knockouts": 4,
+    "crashes": 43,
+    "distance_m": 5773,
+    "pct_time_in_car": 79
+  }
+}
