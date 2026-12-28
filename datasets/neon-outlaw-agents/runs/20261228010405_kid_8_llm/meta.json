@@ -1,0 +1,76 @@
+{
+  "run_id": "20261228010405_kid_8_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "kid_8",
+    "persona_label": "8-year-old child",
+    "persona_description": "You are Leo, 8 years old. You understand simple goals like 'win the race' or 'get money' and you feel proud when you earn cash. You love sports cars and going fast, and you sometimes forget the rules. You think police chases are exciting but you don't want to get caught. You get distracted by cool stuff. Think and talk like an 8-year-old.",
+    "temperature": 1.08,
+    "style": {
+      "speed": 0.9775213119434194,
+      "caution": 0.19788526518270375,
+      "lane": 0.29169183321297165,
+      "jitter": 0.3557663357313723,
+      "delay": 7,
+      "jumpRate": 0.16350693716900422,
+      "hornRate": 0.07883018393069506
+    }
+  },
+  "variation": {
+    "goal_id": "steal_police_car",
+    "goal_text": "steal a police car and drive it around",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.9,
+      "caution": 0.2,
+      "lane": 0.3,
+      "jitter": 0.28,
+      "delay": 9,
+      "jumpRate": 0.15,
+      "hornRate": 0.08
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3543108595,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 180,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T01:04:05.617Z",
+  "ended_at": "2026-12-28T01:04:48.487Z",
+  "decisions": 60,
+  "llm_parse_failures": 0,
+  "frames": 180,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261228010405_kid_8_llm-frames.zip",
+  "summary": {
+    "cash_earned": 332,
+    "jobs_done": 1,
+    "carjacks": 2,
+    "crimes": 6,
+    "max_stars": 3,
+    "arrests": 0,
+    "knockouts": 2,
+    "crashes": 12,
+    "distance_m": 2538,
+    "pct_time_in_car": 53
+  }
+}
