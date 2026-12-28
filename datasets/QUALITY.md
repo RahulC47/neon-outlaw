@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-28 05:01 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-28 05:03 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 406 | 29.3 | 35140 | 105420 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 407 | 29.4 | 35260 | 105780 |
 | [RL learning agents](neon-outlaw-rl/) | 690 | 3.6 | 128416 | 25950 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 26, kid_5/rules 25, kid_8/llm 25, kid_8/rules 25, teen_15_thrill/llm 25, teen_15_thrill/rules 25, careful_adult_35/llm 26, careful_adult_35/rules 26, speedrunner_22/llm 25, speedrunner_22/rules 25, tourist_explorer_28/llm 25, tourist_explorer_28/rules 25, grandparent_70/llm 27, grandparent_70/rules 26, stunt_chaos_19/llm 25, stunt_chaos_19/rules 25.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 26, kid_5/rules 25, kid_8/llm 25, kid_8/rules 25, teen_15_thrill/llm 25, teen_15_thrill/rules 25, careful_adult_35/llm 27, careful_adult_35/rules 26, speedrunner_22/llm 25, speedrunner_22/rules 25, tourist_explorer_28/llm 25, tourist_explorer_28/rules 25, grandparent_70/llm 27, grandparent_70/rules 26, stunt_chaos_19/llm 25, stunt_chaos_19/rules 25.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,9 +32,9 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–102 | 949 | 17980 | 176.3 |
 | 103–204 | 1014 | 26413 | 82.7 |
 | 205–306 | 1043 | 32976 | 64.3 |
-| 307–406 | 1063 | 38000 | 50.2 |
+| 307–407 | 1063 | 38000 | 49.7 |
 
-The newest runs add about 29% as many new situations as the first ones did. The map itself is essentially covered: the last 102 runs reached 20 new map squares. This is why collection has a target instead of running forever.
+The newest runs add about 28% as many new situations as the first ones did. The map itself is essentially covered: the last 102 runs reached 20 new map squares. This is why collection has a target instead of running forever.
 
 ## Persona distinctness
 
@@ -42,20 +42,20 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 
 | Persona | Runs | Crimes/min | Carjacks/min | Jobs/min | Crashes/min | % in car | Max stars | Closest persona |
 |---|---|---|---|---|---|---|---|---|
-| kid_5 | 51 | 2.15 | 0.17 | 0.01 | 4.32 | 69.12 | 2.47 | kid_8 (0.53) |
+| kid_5 | 51 | 2.15 | 0.17 | 0.01 | 4.32 | 69.12 | 2.47 | kid_8 (0.54) |
 | kid_8 | 50 | 2.43 | 0.15 | 0.09 | 4.36 | 57.44 | 2.48 | teen_15_thrill (0.50) |
 | teen_15_thrill | 50 | 2.30 | 0.20 | 0.12 | 4.06 | 62.84 | 2.14 | kid_8 (0.50) |
-| careful_adult_35 | 52 | 0.77 | 0.05 | 0.19 | 1.46 | 45.69 | 1.33 | tourist_explorer_28 (0.55) |
-| speedrunner_22 | 50 | 1.51 | 0.15 | 0.40 | 3.45 | 59.90 | 2.18 | teen_15_thrill (1.13) |
+| careful_adult_35 | 53 | 0.75 | 0.05 | 0.18 | 1.43 | 46.58 | 1.30 | tourist_explorer_28 (0.55) |
+| speedrunner_22 | 50 | 1.51 | 0.15 | 0.40 | 3.45 | 59.90 | 2.18 | teen_15_thrill (1.14) |
 | tourist_explorer_28 | 50 | 0.83 | 0.11 | 0.08 | 1.31 | 43.88 | 1.28 | grandparent_70 (0.32) |
 | grandparent_70 | 53 | 0.74 | 0.09 | 0.01 | 1.64 | 39.40 | 1.30 | tourist_explorer_28 (0.32) |
-| stunt_chaos_19 | 50 | 3.10 | 0.23 | 0.06 | 5.51 | 71.00 | 2.72 | kid_5 (0.77) |
+| stunt_chaos_19 | 50 | 3.10 | 0.23 | 0.06 | 5.51 | 71.00 | 2.72 | kid_5 (0.76) |
 
 **Pairs that play much alike:** kid_8 and teen_15_thrill; grandparent_70 and tourist_explorer_28. Treat each pair as close variants of one player type. Their LLM runs still differ in the reasons the agent gives.
 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
-| llm | 204 | 6.6 | 0.53 | 4.4 |
+| llm | 205 | 6.5 | 0.53 | 4.4 |
 | rules | 202 | 8.3 | 0.52 | 4.3 |
 
 ## RL skill stages
