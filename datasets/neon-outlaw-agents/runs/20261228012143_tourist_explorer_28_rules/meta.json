@@ -1,0 +1,92 @@
+{
+  "run_id": "20261228012143_tourist_explorer_28_rules",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "scripted-persona-agent",
+    "brain": "rules",
+    "model": null,
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "policy": "weighted persona rules (agent/run.mjs rulesChoose)",
+    "persona_id": "tourist_explorer_28",
+    "persona_label": "sightseeing explorer",
+    "persona_description": "You are Alex, 28, and you love exploring virtual cities. You walk around a lot, look at the neon buildings and parks, ride different kinds of cars just to see them, and listen to the radio. You do a job now and then if it's nearby, but you never chase trouble.",
+    "rules": {
+      "job_focus": 0.3,
+      "persistence": 0.7,
+      "when_wanted": "go_to_paint_shop",
+      "action_weights": {
+        "explore_on_foot": 3,
+        "look_around": 2,
+        "drive_around": 2,
+        "get_in_nearest_car": 1.5,
+        "toggle_radio": 1.5,
+        "get_out_of_car": 1,
+        "go_to_job": 0.7,
+        "chase_police_car": 3,
+        "drive_fast": 2,
+        "flee_police": 3
+      }
+    },
+    "style": {
+      "speed": 0.46643311250954866,
+      "caution": 0.8362820323556662,
+      "lane": 0.7943064602650702,
+      "jitter": 0.05513563187979162,
+      "delay": 5,
+      "jumpRate": 0.03694820676697418,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "wanted_escape",
+    "goal_text": "get 3 wanted stars, then escape the police",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 0.5,
+      "caution": 0.8,
+      "lane": 0.9,
+      "jitter": 0.06,
+      "delay": 5,
+      "jumpRate": 0.05,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3421437134,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 180,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-28T01:21:43.809Z",
+  "ended_at": "2026-12-28T01:21:47.882Z",
+  "decisions": 60,
+  "llm_parse_failures": 0,
+  "frames": 180,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v1/20261228012143_tourist_explorer_28_rules-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 0,
+    "crimes": 4,
+    "max_stars": 3,
+    "arrests": 0,
+    "knockouts": 1,
+    "crashes": 4,
+    "distance_m": 1288,
+    "pct_time_in_car": 51
+  }
+}
