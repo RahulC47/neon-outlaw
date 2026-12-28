@@ -8,17 +8,19 @@ Each episode in this dataset replays one saved stage. So the dataset covers the 
 
 ## Stats
 
-<!-- STATS:START -->
-_Updated 2026-12-28 03:16 UTC by agent/run.mjs_
+For a per-stage table of finish, wreck and stuck rates, see the [quality report](../QUALITY.md).
 
-**741 episodes**, **3.96 hours** of driving, **142679 decisions**, **28823 frames**.
+<!-- STATS:START -->
+_Updated 2026-12-28 03:19 UTC by agent/run.mjs_
+
+**640 episodes**, **3.33 hours** of driving, **119865 decisions**, **24219 frames**.
 
 | Skill stage (training iteration) | Experience (env steps) | Episodes | Mean return | Checkpoints (of 8) | Finished | Crashed | Stuck | Avg speed km/h |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 0 | 40 | -1.35 | 0.1 | 0% | 0% | 100% | 3.2 |
-| 1 | 10240 | 41 | 0.32 | 0.4 | 0% | 0% | 100% | 5.0 |
-| 2 | 20480 | 28 | 1.90 | 0.8 | 0% | 0% | 100% | 6.3 |
-| 3 | 30720 | 32 | 4.50 | 1.1 | 0% | 0% | 100% | 10.5 |
+| 0 | 0 | 10 | -1.29 | 0.1 | 0% | 0% | 100% | 3.1 |
+| 1 | 10240 | 10 | 1.25 | 0.7 | 0% | 0% | 100% | 5.5 |
+| 2 | 20480 | 10 | 1.09 | 0.8 | 0% | 0% | 100% | 6.1 |
+| 3 | 30720 | 10 | 5.05 | 1.2 | 0% | 0% | 100% | 11.2 |
 | 5 | 51200 | 29 | 10.07 | 2.1 | 0% | 3% | 97% | 18.8 |
 | 8 | 81920 | 40 | 22.26 | 3.7 | 10% | 23% | 68% | 37.6 |
 | 12 | 122880 | 26 | 31.30 | 5.1 | 15% | 42% | 42% | 52.7 |
@@ -102,6 +104,7 @@ Frames are 640×360 JPEGs at 2 fps, stored as `<run_id>-frames.zip` in the repo'
 ## Limitations
 - The data is synthetic. The skill progression is one learning agent's, not human learning.
 - This is a single task: route driving with police and jobs off. The physics is arcade-style, not realistic.
+- The untrained stages (iterations 0–3) only ever get stuck, so they keep 10 episodes each. More copies of a car that never moves add nothing.
 - Skill stages are spaced by training iteration, not by equal jumps in performance. Use `stage_mean_return` or the episode's own `return` as the skill measure.
 
 ## License

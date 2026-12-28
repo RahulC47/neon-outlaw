@@ -27,6 +27,7 @@ import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
 import { listCheckpoints, ensureRlDataset, recordRlRun, appendRlIndex, regenerateRlStats } from './rl/record.mjs';
+import { writeQualityReport } from './report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_ARG = process.argv.indexOf('--out');
@@ -55,6 +56,12 @@ const O = {
   brain: opt('brain', 'mix'),
   pushEveryMin: +opt('push-every', 10),
   rlPerSlot: +opt('rl-per-slot', 5), // RL episodes are short, so record several per turn
+  // Collection targets: past these, new runs mostly repeat situations the
+  // dataset already has (see datasets/QUALITY.md). The runner stops by itself
+  // once every target is met. --no-caps collects without limit.
+  personaCap: flag('no-caps') ? 0 : +opt('persona-cap', 60), // runs per persona, split over the LLM and rules brains
+  rlCap: flag('no-caps') ? 0 : +opt('rl-cap', 30), // episodes per RL skill stage
+  rlStuckCap: 10, // for a stage whose every episode got stuck (untrained, never moves)
   model: opt('model', process.env.AGENT_MODEL || 'qwen3:4b-instruct'),
   provider: opt('provider', process.env.AGENT_PROVIDER || 'ollama'),
   baseUrl: opt('base-url', process.env.AGENT_BASE_URL || 'http://127.0.0.1:11434'),
@@ -387,8 +394,9 @@ function retryPendingIn(ds) {
 }
 
 // Commit only the dataset folder (never other work in progress), one commit per run.
-const DATA_PATHS = ['datasets/neon-outlaw-agents', 'datasets/neon-outlaw-rl'];
+const DATA_PATHS = ['datasets/neon-outlaw-agents', 'datasets/neon-outlaw-rl', 'datasets/QUALITY.md'];
 function commitRun(msg) {
+  try { writeQualityReport({ root: ROOT, personaCapPerBrain: personaCapPerBrain(), rlCap: O.rlCap, rlStuckCap: O.rlStuckCap }); } catch (e) { log('quality report failed:', e.message); }
   if (!O.push) return;
   try {
     const paths = DATA_PATHS.filter((p) => existsSync(join(ROOT, p)));
@@ -563,12 +571,41 @@ function dropUnfinishedRuns(ds) {
   }
 }
 
+// ---------------- collection targets ----------------
+const indexRows = (file) => (existsSync(file) ? readFileSync(file, 'utf8').trim().split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(',')) : []);
+// the persona cap is shared by the two persona brains, whichever of them is reachable today
+function personaCapPerBrain() {
+  if (!O.personaCap) return 0;
+  return Math.ceil(O.personaCap / (O.brain === 'mix' ? 2 : 1));
+}
+function personaCount(personaId, brain) {
+  return indexRows(join(DATASET, 'index.csv')).filter((v) => v[1] === personaId && v[2] === brain).length;
+}
+const ckptIter = (file) => +file.match(/iter_(\d+)\.json$/)[1];
+// skill stages that still need episodes (all of them when there is no cap)
+function openRlStages() {
+  const ckpts = listCheckpoints(RL_CKPTS);
+  if (!O.rlCap) return ckpts;
+  const st = {};
+  for (const v of indexRows(join(RL_DATASET, 'index.csv'))) {
+    const s = (st[+v[1]] ||= { n: 0, stuck: 0 });
+    s.n++;
+    if (v[9] === 'stuck') s.stuck++;
+  }
+  return ckpts.filter((f) => {
+    const s = st[ckptIter(f)] || { n: 0, stuck: 0 };
+    const cap = s.n >= O.rlStuckCap && s.stuck === s.n ? Math.min(O.rlStuckCap, O.rlCap) : O.rlCap;
+    return s.n < cap;
+  });
+}
+
 // ---------------- one RL run ----------------
 async function runRlOnce(browser, url, runNo) {
-  const ckpts = listCheckpoints(RL_CKPTS);
+  const ckpts = openRlStages();
+  if (!ckpts.length) return false;
   const seed = (Date.now() ^ (runNo * 2246822519)) >>> 0;
   const pickRnd = makeRng(seed);
-  const ckptFile = ckpts[Math.floor(pickRnd() * ckpts.length)]; // uniform over skill stages
+  const ckptFile = ckpts[Math.floor(pickRnd() * ckpts.length)]; // uniform over the stages that still need episodes
   ensureRlDataset(RL_DATASET);
   if (runNo < 3) dropUnfinishedRuns(RL_DATASET);
   const r = await recordRlRun({ browser, url, ckptFile, outDir: RL_DATASET, seed, fps: 2 });
@@ -591,6 +628,7 @@ async function runRlOnce(browser, url, runNo) {
   log(`done ${r.runId}: skill iter ${r.meta.agent.policy_iter}, ${e.outcome}, ${e.checkpoints}/${e.route_len} checkpoints, ${e.avg_speed_kmh} km/h, ${r.frames} frames`);
   retryPendingUploads();
   commitRun(`data: rl episode ${r.runId} (skill stage iter ${r.meta.agent.policy_iter}, ${e.outcome})`);
+  return true;
 }
 
 // ---------------- main ----------------
@@ -624,16 +662,34 @@ async function main() {
   let n = 0;
   let stop = false;
   process.on('SIGINT', () => { log('stopping after this run (Ctrl+C again to quit now)'); if (stop) process.exit(1); stop = true; });
-  while (!stop && Date.now() < deadline && (!O.runs || n < O.runs)) {
-    const persona = PERSONAS[Math.floor((n + offset) / brains.length) % PERSONAS.length];
+  const capPB = personaCapPerBrain();
+  // next persona in the rotation that this brain still has runs to record for
+  const nextPersona = (n, brain) => {
+    for (let j = 0; j < PERSONAS.length; j++) {
+      const p = PERSONAS[(Math.floor((n + offset) / brains.length) + j) % PERSONAS.length];
+      if (!capPB || personaCount(p.id, brain) < capPB) return p;
+    }
+    return null;
+  };
+  const targetsMet = () => brains.every((b) => (b === 'rl' ? !openRlStages().length : !nextPersona(0, b)));
+  if (capPB || O.rlCap) log(`targets: ${capPB ? `${capPB} runs per persona per brain` : 'no persona cap'}, ${O.rlCap ? `${O.rlCap} episodes per RL stage (${O.rlStuckCap} for all-stuck stages)` : 'no RL cap'}`);
+  let complete = targetsMet();
+  while (!stop && !complete && Date.now() < deadline && (!O.runs || n < O.runs)) {
     const brain = brains[n % brains.length];
+    const persona = brain === 'rl' ? null : nextPersona(n, brain);
     try {
-      if (brain === 'rl') for (let k = 0; k < O.rlPerSlot && !stop; k++) await runRlOnce(browser, url, n * 100 + k);
-      else await runOnce(browser, url, persona, n, brain);
+      if (brain === 'rl') {
+        for (let k = 0; k < O.rlPerSlot && !stop; k++) if (!(await runRlOnce(browser, url, n * 100 + k))) break;
+      } else if (persona) await runOnce(browser, url, persona, n, brain);
     } catch (e) {
-      log(`run failed (${brain === 'rl' ? 'rl' : persona.id}):`, e.stack || e.message);
+      log(`run failed (${brain === 'rl' ? 'rl' : persona?.id}):`, e.stack || e.message);
     }
     n++;
+    complete = targetsMet();
+  }
+  if (complete) {
+    if (O.brain === 'mix' && !brains.includes('llm') && nextPersona(0, 'llm')) log('targets met for the brains available today. LLM persona runs are still missing: start Ollama and run again to finish them.');
+    else log('all collection targets met: the dataset is complete. See datasets/QUALITY.md.');
   }
   await browser.close();
   server.close();

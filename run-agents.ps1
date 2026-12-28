@@ -14,7 +14,7 @@ Set-Location $PSScriptRoot
 Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
 [void][Win32.Power]::SetThreadExecutionState([uint32]'0x80000001') # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 
-$len = if ($Hours -gt 0) { "$Hours hour(s)" } else { 'nonstop (Ctrl+C to stop)' }
+$len = if ($Hours -gt 0) { "up to $Hours hour(s)" } else { 'until the dataset targets are met (Ctrl+C to stop sooner)' }
 Write-Host "== Neon Outlaw agent data run: $len, brain: $Brain" -ForegroundColor Cyan
 
 # 1. Latest code

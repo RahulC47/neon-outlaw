@@ -63,6 +63,7 @@ AI agents play the game in different personas, from a 5-year-old to a 70-year-ol
 The data is all clearly labeled as synthetic.
 - Dataset and datasheet: [`datasets/neon-outlaw-agents/`](datasets/neon-outlaw-agents/README.md)
 - How it works and how to run it: [`agent/README.md`](agent/README.md). In short, double-click `run-agents.cmd`.
+- **Quality report:** [`datasets/QUALITY.md`](datasets/QUALITY.md) measures, for both datasets, how much each new run still adds, how different the personas really are and how the RL skill stages compare. It is rewritten after every run.
 
 ## Reinforcement-learning dataset
 
