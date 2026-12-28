@@ -13,9 +13,9 @@ AI agents with different player personas, from a 5-year-old child to a 70-year-o
 For coverage, persona distinctness and collection targets, see the [quality report](../QUALITY.md).
 
 <!-- STATS:START -->
-_Updated 2026-12-28 04:47 UTC by agent/run.mjs_
+_Updated 2026-12-28 04:48 UTC by agent/run.mjs_
 
-**392 runs**, **28.3 hours** of gameplay, **33980 decisions**, **101940 frames**.
+**393 runs**, **28.4 hours** of gameplay, **34040 decisions**, **102120 frames**.
 
 | Persona | Runs | Game min | Cash/run | Jobs/run | Crimes/run | Max stars | Crashes/run | % in car |
 |---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ _Updated 2026-12-28 04:47 UTC by agent/run.mjs_
 | kid_8 | 48 | 214 | -1.0 | 0.4 | 10.9 | 2.5 | 19.9 | 57.5 |
 | teen_15_thrill | 48 | 196 | 44.0 | 0.5 | 9.6 | 2.2 | 16.7 | 63.3 |
 | careful_adult_35 | 52 | 233 | 543.0 | 0.8 | 3.5 | 1.3 | 6.5 | 45.7 |
-| speedrunner_22 | 48 | 219 | 869.8 | 1.9 | 7.4 | 2.2 | 16.7 | 60.3 |
+| speedrunner_22 | 49 | 222 | 852.1 | 1.9 | 7.3 | 2.2 | 16.4 | 60.4 |
 | tourist_explorer_28 | 48 | 197 | 179.3 | 0.3 | 3.3 | 1.2 | 5.1 | 43.8 |
 | grandparent_70 | 51 | 223 | 8.8 | 0.1 | 2.7 | 1.2 | 6.5 | 38.4 |
 | stunt_chaos_19 | 48 | 204 | -27.3 | 0.2 | 13.0 | 2.7 | 23.1 | 70.5 |
