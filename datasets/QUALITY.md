@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 478 | 34.5 | 41340 | 124020 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 479 | 34.5 | 41400 | 124200 |
 | [RL learning agents](neon-outlaw-rl/) | 690 | 3.6 | 128416 | 25950 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/rules 29, kid_8/rules 29.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_8/rules 29.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,7 +32,7 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–120 | 967 | 19666 | 163.9 |
 | 121–240 | 1026 | 28942 | 77.3 |
 | 241–360 | 1054 | 35641 | 55.8 |
-| 361–478 | 1071 | 41818 | 52.3 |
+| 361–479 | 1071 | 41862 | 52.3 |
 
 The newest runs add about 32% as many new situations as the first ones did. The map itself is essentially covered: the last 120 runs reached 17 new map squares. This is why collection has a target instead of running forever.
 
@@ -42,7 +42,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 
 | Persona | Runs | Crimes/min | Carjacks/min | Jobs/min | Crashes/min | % in car | Max stars | Closest persona |
 |---|---|---|---|---|---|---|---|---|
-| kid_5 | 59 | 2.13 | 0.15 | 0.01 | 4.19 | 68.20 | 2.42 | kid_8 (0.44) |
+| kid_5 | 60 | 2.14 | 0.16 | 0.01 | 4.21 | 68.18 | 2.43 | kid_8 (0.44) |
 | kid_8 | 59 | 2.30 | 0.17 | 0.08 | 4.32 | 59.10 | 2.42 | teen_15_thrill (0.38) |
 | teen_15_thrill | 60 | 2.40 | 0.20 | 0.11 | 4.12 | 62.83 | 2.18 | kid_8 (0.38) |
 | careful_adult_35 | 60 | 0.85 | 0.06 | 0.17 | 1.56 | 45.42 | 1.37 | tourist_explorer_28 (0.57) |
@@ -56,7 +56,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
 | llm | 240 | 6.8 | 0.52 | 4.4 |
-| rules | 238 | 8.6 | 0.52 | 4.3 |
+| rules | 239 | 8.6 | 0.51 | 4.3 |
 
 ## RL skill stages
 
