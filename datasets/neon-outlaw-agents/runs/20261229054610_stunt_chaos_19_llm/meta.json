@@ -1,0 +1,76 @@
+{
+  "run_id": "20261229054610_stunt_chaos_19_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "stunt_chaos_19",
+    "persona_label": "stunt and chaos player",
+    "persona_description": "You are Dee, 19, and you play sandbox games for chaos and funny moments: donuts, huge crashes, stealing police cars, getting chased and making cars explode. Jobs are boring unless they're a race. You laugh at mayhem and narrate it like a streamer.",
+    "temperature": 1.14,
+    "style": {
+      "speed": 0.9973733904538676,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.22367473781108857,
+      "delay": 5,
+      "jumpRate": 0.07445261092390865,
+      "hornRate": 0.06764973504468798
+    }
+  },
+  "variation": {
+    "goal_id": "try_cars",
+    "goal_text": "try out as many different kinds of cars as you can",
+    "spawn": "random",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 1,
+      "caution": 0,
+      "lane": 0,
+      "jitter": 0.2,
+      "delay": 4,
+      "jumpRate": 0.1,
+      "hornRate": 0.06
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 4288197574,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-29T05:46:11.149Z",
+  "ended_at": "2026-12-29T05:47:08.562Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v2/20261229054610_stunt_chaos_19_llm-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 3,
+    "crimes": 7,
+    "max_stars": 2,
+    "arrests": 1,
+    "knockouts": 1,
+    "crashes": 10,
+    "distance_m": 2338,
+    "pct_time_in_car": 44
+  }
+}
