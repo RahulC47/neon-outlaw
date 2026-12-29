@@ -15,7 +15,7 @@ For coverage, persona distinctness and collection targets, see the [quality repo
 <!-- STATS:START -->
 _Updated 2026-12-29 05:58 UTC by agent/run.mjs_
 
-**477 runs**, **34.4 hours** of gameplay, **41260 decisions**, **123780 frames**.
+**478 runs**, **34.5 hours** of gameplay, **41340 decisions**, **124020 frames**.
 
 | Persona | Runs | Game min | Cash/run | Jobs/run | Crimes/run | Max stars | Crashes/run | % in car |
 |---|---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ _Updated 2026-12-29 05:58 UTC by agent/run.mjs_
 | speedrunner_22 | 60 | 274 | 846.2 | 1.8 | 7.6 | 2.3 | 17.1 | 61.7 |
 | tourist_explorer_28 | 60 | 252 | 193.8 | 0.4 | 4.1 | 1.5 | 6.2 | 45.9 |
 | grandparent_70 | 60 | 257 | 7.5 | 0.1 | 2.9 | 1.3 | 6.7 | 39.2 |
-| stunt_chaos_19 | 59 | 253 | -52.2 | 0.3 | 13.5 | 2.8 | 23.6 | 70.3 |
+| stunt_chaos_19 | 60 | 257 | -51.3 | 0.3 | 13.7 | 2.8 | 23.9 | 70.5 |
 <!-- STATS:END -->
 
 ## How it is produced
