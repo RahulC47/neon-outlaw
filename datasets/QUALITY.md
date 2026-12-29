@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-29 05:43 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-29 05:44 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 461 | 33.3 | 39900 | 119700 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 462 | 33.4 | 40020 | 120060 |
 | [RL learning agents](neon-outlaw-rl/) | 690 | 3.6 | 128416 | 25950 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 29, kid_5/rules 28, kid_8/llm 28, kid_8/rules 28, teen_15_thrill/llm 29, teen_15_thrill/rules 29, speedrunner_22/rules 29, tourist_explorer_28/llm 28, tourist_explorer_28/rules 28, grandparent_70/rules 29, stunt_chaos_19/llm 28, stunt_chaos_19/rules 28.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/llm 29, kid_5/rules 28, kid_8/llm 28, kid_8/rules 28, teen_15_thrill/llm 29, teen_15_thrill/rules 29, tourist_explorer_28/llm 28, tourist_explorer_28/rules 28, grandparent_70/rules 29, stunt_chaos_19/llm 28, stunt_chaos_19/rules 28.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,9 +32,9 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–116 | 967 | 19335 | 166.7 |
 | 117–232 | 1024 | 28229 | 76.7 |
 | 233–348 | 1052 | 35145 | 59.6 |
-| 349–461 | 1066 | 40967 | 51.5 |
+| 349–462 | 1067 | 41075 | 52.0 |
 
-The newest runs add about 31% as many new situations as the first ones did. The map itself is essentially covered: the last 116 runs reached 14 new map squares. This is why collection has a target instead of running forever.
+The newest runs add about 31% as many new situations as the first ones did. The map itself is essentially covered: the last 116 runs reached 15 new map squares. This is why collection has a target instead of running forever.
 
 ## Persona distinctness
 
@@ -45,8 +45,8 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | kid_5 | 57 | 2.17 | 0.16 | 0.01 | 4.21 | 68.18 | 2.44 | kid_8 (0.43) |
 | kid_8 | 56 | 2.28 | 0.16 | 0.08 | 4.27 | 58.50 | 2.43 | teen_15_thrill (0.39) |
 | teen_15_thrill | 58 | 2.33 | 0.20 | 0.11 | 4.06 | 62.95 | 2.16 | kid_8 (0.39) |
-| careful_adult_35 | 60 | 0.85 | 0.06 | 0.17 | 1.56 | 45.42 | 1.37 | tourist_explorer_28 (0.56) |
-| speedrunner_22 | 59 | 1.59 | 0.17 | 0.40 | 3.59 | 61.15 | 2.25 | teen_15_thrill (1.12) |
+| careful_adult_35 | 60 | 0.85 | 0.06 | 0.17 | 1.56 | 45.42 | 1.37 | tourist_explorer_28 (0.57) |
+| speedrunner_22 | 60 | 1.61 | 0.17 | 0.40 | 3.68 | 61.72 | 2.28 | teen_15_thrill (1.11) |
 | tourist_explorer_28 | 56 | 0.89 | 0.12 | 0.08 | 1.37 | 44.82 | 1.39 | grandparent_70 (0.40) |
 | grandparent_70 | 59 | 0.72 | 0.09 | 0.01 | 1.61 | 39.07 | 1.27 | tourist_explorer_28 (0.40) |
 | stunt_chaos_19 | 56 | 3.22 | 0.22 | 0.07 | 5.66 | 71.71 | 2.77 | teen_15_thrill (0.87) |
@@ -56,7 +56,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
 | llm | 232 | 6.8 | 0.53 | 4.4 |
-| rules | 229 | 8.4 | 0.53 | 4.3 |
+| rules | 230 | 8.4 | 0.53 | 4.3 |
 
 ## RL skill stages
 
