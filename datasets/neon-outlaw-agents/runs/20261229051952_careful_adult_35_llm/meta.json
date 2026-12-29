@@ -1,0 +1,76 @@
+{
+  "run_id": "20261229051952_careful_adult_35_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "careful_adult_35",
+    "persona_label": "careful adult driver",
+    "persona_description": "You are Priya, 35, and you play to relax after work. You drive like in real life: stay in your lane, slow down for turns, avoid hitting anything. You do jobs to earn money but avoid crimes and police. If you get wanted stars by accident you calmly go to the paint shop or lie low.",
+    "temperature": 0.5,
+    "style": {
+      "speed": 0.5507948238065001,
+      "caution": 0.8021056481637061,
+      "lane": 0.8826603213325143,
+      "jitter": 0.03032088217884302,
+      "delay": 4,
+      "jumpRate": 0,
+      "hornRate": 0
+    }
+  },
+  "variation": {
+    "goal_id": "none",
+    "goal_text": null,
+    "spawn": "random",
+    "start_cash": 300,
+    "style_base": {
+      "speed": 0.55,
+      "caution": 0.9,
+      "lane": 1,
+      "jitter": 0.04,
+      "delay": 4,
+      "jumpRate": 0,
+      "hornRate": 0
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 446428322,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-29T05:19:52.851Z",
+  "ended_at": "2026-12-29T05:20:51.769Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v2/20261229051952_careful_adult_35_llm-frames.zip",
+  "summary": {
+    "cash_earned": -300,
+    "jobs_done": 0,
+    "carjacks": 1,
+    "crimes": 14,
+    "max_stars": 4,
+    "arrests": 0,
+    "knockouts": 3,
+    "crashes": 13,
+    "distance_m": 1882,
+    "pct_time_in_car": 48
+  }
+}
