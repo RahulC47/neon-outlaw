@@ -2,7 +2,7 @@
 
 **Both datasets are synthetic: every run was played by AI agents, not by human players.**
 
-_Generated 2026-12-29 05:51 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
+_Generated 2026-12-29 05:52 UTC by `agent/report.mjs`. It is rewritten after every run, so the numbers always match the data in this repo._
 
 This report answers three questions a data buyer asks before using the data:
 1. **Is more data still adding anything new?** See [Coverage](#coverage).
@@ -13,14 +13,14 @@ This report answers three questions a data buyer asks before using the data:
 
 | Dataset | Runs | Game hours | Decisions | Frames |
 |---|---|---|---|---|
-| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 471 | 34.0 | 40740 | 122220 |
+| [Persona agents](neon-outlaw-agents/) (LLM and rules) | 472 | 34.0 | 40840 | 122520 |
 | [RL learning agents](neon-outlaw-rl/) | 690 | 3.6 | 128416 | 25950 |
 
 ## Collection targets
 
 Collection stops by itself once these targets are met, because the coverage numbers below show that more runs of the same agents would mostly repeat existing situations.
 
-- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/rules 29, kid_8/llm 29, kid_8/rules 28, teen_15_thrill/llm 29, teen_15_thrill/rules 29, tourist_explorer_28/llm 29, tourist_explorer_28/rules 29, stunt_chaos_19/rules 29.
+- **Persona runs:** 30 per persona per brain (LLM and rules), so 60 per persona. Still filling: kid_5/rules 29, kid_8/llm 29, kid_8/rules 29, teen_15_thrill/llm 29, teen_15_thrill/rules 29, tourist_explorer_28/llm 29, tourist_explorer_28/rules 29, stunt_chaos_19/rules 29.
 - **RL episodes:** 30 per skill stage, or 10 for a stage where every episode got stuck (an untrained policy that never moves; more copies add nothing).
 
 ## Coverage
@@ -32,9 +32,9 @@ Each 10 Hz trace row is put in a "situation bin": the 16 m map square it is in, 
 | 1–118 | 967 | 19606 | 166.2 |
 | 119–236 | 1024 | 28473 | 75.1 |
 | 237–354 | 1053 | 35404 | 58.7 |
-| 355–471 | 1070 | 41433 | 51.5 |
+| 355–472 | 1070 | 41515 | 51.8 |
 
-The newest runs add about 31% as many new situations as the first ones did. The map itself is essentially covered: the last 118 runs reached 18 new map squares. This is why collection has a target instead of running forever.
+The newest runs add about 31% as many new situations as the first ones did. The map itself is essentially covered: the last 118 runs reached 17 new map squares. This is why collection has a target instead of running forever.
 
 ## Persona distinctness
 
@@ -42,11 +42,11 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 
 | Persona | Runs | Crimes/min | Carjacks/min | Jobs/min | Crashes/min | % in car | Max stars | Closest persona |
 |---|---|---|---|---|---|---|---|---|
-| kid_5 | 59 | 2.13 | 0.15 | 0.01 | 4.19 | 68.20 | 2.42 | kid_8 (0.45) |
-| kid_8 | 57 | 2.26 | 0.17 | 0.08 | 4.25 | 58.56 | 2.40 | teen_15_thrill (0.36) |
-| teen_15_thrill | 58 | 2.33 | 0.20 | 0.11 | 4.06 | 62.95 | 2.16 | kid_8 (0.36) |
+| kid_5 | 59 | 2.13 | 0.15 | 0.01 | 4.19 | 68.20 | 2.42 | kid_8 (0.44) |
+| kid_8 | 58 | 2.32 | 0.17 | 0.08 | 4.30 | 58.74 | 2.43 | teen_15_thrill (0.37) |
+| teen_15_thrill | 58 | 2.33 | 0.20 | 0.11 | 4.06 | 62.95 | 2.16 | kid_8 (0.37) |
 | careful_adult_35 | 60 | 0.85 | 0.06 | 0.17 | 1.56 | 45.42 | 1.37 | tourist_explorer_28 (0.55) |
-| speedrunner_22 | 60 | 1.61 | 0.17 | 0.40 | 3.68 | 61.72 | 2.28 | teen_15_thrill (1.11) |
+| speedrunner_22 | 60 | 1.61 | 0.17 | 0.40 | 3.68 | 61.72 | 2.28 | teen_15_thrill (1.10) |
 | tourist_explorer_28 | 58 | 0.90 | 0.12 | 0.08 | 1.40 | 44.97 | 1.41 | grandparent_70 (0.40) |
 | grandparent_70 | 60 | 0.73 | 0.09 | 0.01 | 1.63 | 39.22 | 1.30 | tourist_explorer_28 (0.40) |
 | stunt_chaos_19 | 59 | 3.19 | 0.24 | 0.07 | 5.59 | 70.32 | 2.76 | teen_15_thrill (0.88) |
@@ -56,7 +56,7 @@ Behaviour per game minute, averaged over each persona's runs. "Closest persona" 
 | Brain | Runs | Crimes/run | Jobs/run | Avg game min |
 |---|---|---|---|---|
 | llm | 237 | 6.7 | 0.52 | 4.4 |
-| rules | 234 | 8.5 | 0.52 | 4.3 |
+| rules | 235 | 8.5 | 0.52 | 4.3 |
 
 ## RL skill stages
 
