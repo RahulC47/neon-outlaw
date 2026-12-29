@@ -1,0 +1,76 @@
+{
+  "run_id": "20261229051726_teen_15_thrill_llm",
+  "dataset": "neon-outlaw-agents",
+  "data_type": "synthetic AI-agent gameplay (not human players)",
+  "agent": {
+    "kind": "llm-persona-agent",
+    "brain": "llm",
+    "model": "qwen3:4b-instruct",
+    "provider": "ollama",
+    "controller": "neon-outlaw autopilot (src/agent.js)",
+    "persona_id": "teen_15_thrill",
+    "persona_label": "15-year-old thrill seeker",
+    "persona_description": "You are Jay, 15. You play for the adrenaline: max wanted stars, drifting corners, outrunning the cops, stealing the fastest car you can see. You think playing safe is boring, but you hate getting arrested because it costs money. Talk like a hyped teenager.",
+    "temperature": 0.91,
+    "style": {
+      "speed": 0.8915162617573514,
+      "caution": 0.05138757940847427,
+      "lane": 0.12272913938853888,
+      "jitter": 0.12523199991881848,
+      "delay": 6,
+      "jumpRate": 0.048514170730486514,
+      "hornRate": 0.050492023574188354
+    }
+  },
+  "variation": {
+    "goal_id": "wanted_escape",
+    "goal_text": "get 3 wanted stars, then escape the police",
+    "spawn": "default",
+    "start_cash": 0,
+    "style_base": {
+      "speed": 1,
+      "caution": 0.05,
+      "lane": 0.15,
+      "jitter": 0.12,
+      "delay": 5,
+      "jumpRate": 0.05,
+      "hornRate": 0.04
+    },
+    "note": "style/temperature are the persona values nudged randomly for this run"
+  },
+  "game": {
+    "name": "Neon Outlaw",
+    "version": "0.1.0",
+    "city_seed": 77031,
+    "run_seed": 3225116567,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "settings": {
+    "decision_interval_s": 3,
+    "game_seconds": 240,
+    "frame_fps": 1,
+    "frame_size": [
+      640,
+      360
+    ],
+    "trace_hz": 10
+  },
+  "started_at": "2026-12-29T05:17:27.880Z",
+  "ended_at": "2026-12-29T05:18:38.230Z",
+  "decisions": 80,
+  "llm_parse_failures": 0,
+  "frames": 240,
+  "frames_asset": "https://github.com/RahulC47/neon-outlaw/releases/download/agent-frames-v2/20261229051726_teen_15_thrill_llm-frames.zip",
+  "summary": {
+    "cash_earned": 0,
+    "jobs_done": 0,
+    "carjacks": 1,
+    "crimes": 9,
+    "max_stars": 2,
+    "arrests": 0,
+    "knockouts": 3,
+    "crashes": 12,
+    "distance_m": 3507,
+    "pct_time_in_car": 59
+  }
+}
